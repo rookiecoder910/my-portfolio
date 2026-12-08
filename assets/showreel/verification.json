@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "desktop": "1440x1000, dark",
+  "mobile": "390x844, light, reduced motion",
+  "unchangedSections": [
+    {
+      "id": "home",
+      "y": 83,
+      "height": 820
+    },
+    {
+      "id": "about",
+      "y": 903,
+      "height": 751
+    },
+    {
+      "id": "experience",
+      "y": 1654,
+      "height": 967
+    },
+    {
+      "id": "work",
+      "y": 2621,
+      "height": 1538
+    },
+    {
+      "id": "research",
+      "y": 4159,
+      "height": 673
+    },
+    {
+      "id": "skills",
+      "y": 4832,
+      "height": 574
+    },
+    {
+      "id": "apps",
+      "y": 5407,
+      "height": 184
+    },
+    {
+      "id": "contact",
+      "y": 5591,
+      "height": 663
+    }
+  ],
+  "media": {
+    "duration": 35,
+    "width": 1920,
+    "height": 1080,
+    "muted": true,
+    "controls": true,
+    "playsInline": true
+  },
+  "mobileDialog": {
+    "left": 19,
+    "right": 371,
+    "top": 268.609375,
+    "bottom": 575.375,
+    "viewWidth": 390,
+    "viewHeight": 844,
+    "theme": "light"
+  },
+  "checks": [
+    "no initial video request or src",
+    "keyboard Enter opens",
+    "native controls and muted inline playback",
+    "actual MP4 playback advances",
+    "Tab stays in dialog",
+    "Escape closes",
+    "close button closes",
+    "pause and source release on close",
+    "focus restoration",
+    "no horizontal or vertical modal overflow",
+    "existing avatar and 3D scene initialize",
+    "no browser errors"
+  ],
+  "limitations": [
+    "Tested in local Chrome; Safari/iOS and physical mobile hardware not available"
+  ]
+}

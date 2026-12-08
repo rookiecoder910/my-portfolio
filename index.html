@@ -1,294 +1,518 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Manas Kumar — Android Developer, AI Explorer & Full-Stack Engineer. B.Tech CSE at KIET. Building intelligent apps with Kotlin, TensorFlow, Blockchain & more.">
-    <title>Manas Kumar | Android Developer & AI Explorer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['"Clash Display"', 'serif'],
-                        body: ['"Space Grotesk"', 'sans-serif']
-                    },
-                    colors: {
-                        night: '#05060a',
-                        accent: '#5EEAD4',
-                        punch: '#FF7A18'
-                    }
-                }
-            }
-        };
-    </script>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b080c">
+<meta name="description" content="Manas Kumar — mobile and software developer. React Native, Kotlin, embedded systems and applied machine learning. Explore my work, experience, and research.">
+<title>Manas Kumar — Mobile &amp; Software Developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+<style>
+:root{--acc:#c2a4ff}
+body{margin:0;background:#0b080c}
+a{color:#eae5ec;text-decoration:none}a:hover{color:#c2a4ff}
+.nav a{font-size:13px;font-weight:500;letter-spacing:2px;padding:14px 4px}
+.card{transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--acc);transform:translateY(-4px)}
+.field{width:100%;box-sizing:border-box;background:#171418;border:1px solid #282629;border-radius:12px;color:#fff;font:400 15px Geist,sans-serif;padding:14px 16px;min-height:48px}
+.field:focus{outline:2px solid var(--acc);outline-offset:1px}
+.send:hover{filter:brightness(1.1)}
+.stage-wrap{position:absolute;inset:0;pointer-events:none;z-index:1}
+.stage{position:sticky;top:0;width:100%;height:100vh}
+[data-fx] [data-reveal]:not([data-in]),[data-fx] .card:not([data-in]){opacity:0;transform:translateY(60px)}
+[data-reveal],.card{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.wbs{display:flex;flex-direction:column}
+.wb{position:relative;flex:1 1 0;min-height:0;overflow:hidden;box-sizing:border-box;border:1px dashed #5a5360;padding:34px 40px;background:rgba(11,8,12,.6);transition:flex-grow .5s,padding .5s}
+.wb+.wb{border-top:none}
+.wbs:hover .wb{flex-grow:.5;padding-top:14px}.wbs .wb:hover{flex-grow:2;padding-top:34px}
+.wb h5,.wb h5+div{opacity:0;transition:opacity .3s}.wb:hover h5,.wb:hover h5+div{opacity:1}
+.wb::before,.wb::after{content:"";position:absolute;width:10px;height:10px;border:3px solid #fff}
+.wb::before{top:-1px;left:-1px;border-right:none;border-bottom:none}.wb::after{bottom:-1px;right:-1px;border-left:none;border-top:none}
+@keyframes flick{0%{opacity:0}30%{opacity:.6}45%{opacity:.1}100%{opacity:1}}
+[data-in] .wb h3,[data-in] .wb h4,[data-in] .wb p{animation:flick .5s .5s both}
+@keyframes swapA{0%,42%{transform:translateY(0)}50%,92%{transform:translateY(-1em)}100%{transform:translateY(-2em)}}
+.swap{display:flex;flex-direction:column;animation:swapA 6s cubic-bezier(.7,0,.3,1) infinite}.swap span{display:block;height:1em}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+@keyframes artIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes glowT{50%{text-shadow:0 0 18px rgba(194,164,255,.9)}}
+.art{overflow:hidden}
+.art img{animation:floaty 4s ease-in-out infinite;transition:scale .5s,rotate .5s}
+.card:hover .art img{scale:1.14;rotate:-5deg}
+[data-in] .art{animation:artIn .8s .25s cubic-bezier(.2,.9,.3,1.3) both}
+.pat span:nth-child(2){animation:glowT 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.art,.art img,.pat span{animation:none !important}}
+@keyframes pulse{50%{box-shadow:0 0 30px 12px rgba(194,164,255,.9)}}
+[data-tl="dot"]{animation:pulse .8s linear infinite}
+/* Sizes measured from the reference stylesheet, per breakpoint */
+.nav{width:94%;max-width:1920px!important;padding:20px 0!important;box-sizing:border-box}
+.nav a{font-size:14px!important;font-weight:600!important;letter-spacing:1px!important;color:#ccc}
+.nav>a:first-child{font-size:16px!important;font-weight:700!important;letter-spacing:.2px!important;color:#fff}
+#home,#about,[data-sec="what"],#contact,footer{width:94%;max-width:1920px!important;box-sizing:border-box}
+#home{padding:0 0 30px!important}
+#home h1{font-size:30px!important;line-height:30px!important;font-weight:500!important;letter-spacing:2px!important}
+#home>div:nth-of-type(1) h2,#home h3{font-size:18px!important;font-weight:300!important;letter-spacing:2px!important}
+#home>div:nth-of-type(3) h2{font-size:35px!important;letter-spacing:2px!important;margin:10px 0 0 20px!important}
+#home>div:nth-of-type(3) h2+h2{font-size:38px!important;color:#c481ff!important;-webkit-text-stroke:0!important;margin:5px 0 0 -5px!important}
+#about{padding:40px 0!important;min-height:min(60vh,560px)}
+#about>div{flex:0 1 500px!important;margin-right:80px}
+#about h3{font-size:28px!important;font-weight:200!important;letter-spacing:1px!important;margin:0 0 35px!important;position:relative}
+#about h3::after{content:"";position:absolute;bottom:-15px;left:0;width:60px;height:1px;background:var(--acc)}
+#about p{font-size:18px!important;line-height:1.7!important;font-weight:400!important;letter-spacing:.5px;color:#eae5ec!important}
+[data-sec="what"]>h2{font-size:calc(4vw + 20px)!important;font-weight:600!important;line-height:1.2!important;text-align:left;letter-spacing:2px!important}
+.wbs{height:500px!important}
+.wb{padding:50px!important}.wbs:hover .wb{padding:10px 50px!important}.wbs .wb:hover{padding:40px 50px!important}
+.wb h3{font-size:35px!important;letter-spacing:1px!important;margin:0!important;line-height:1.5}
+.wb h4{font-size:14px!important;font-weight:300!important;letter-spacing:1px!important;margin:0!important}
+.wb p{font-size:14px!important;line-height:18px!important;font-weight:200!important;letter-spacing:.7px;margin:14px 0!important}
+.wb h5{font-size:12px!important;margin:0 0 5px!important}
+.wb h5+div{gap:5px!important}.wb h5+div span{font-size:13px!important;padding:2px 7px!important;background:#ffffff26!important;border-color:#ffffff50!important}
+#career{width:1200px;max-width:calc(100% - 160px)!important;padding:120px 0!important;margin:0 auto 250px!important;box-sizing:border-box}
+#career>h2{font-size:70px!important;line-height:70px!important;font-weight:400!important;margin:50px 0 90px!important;background:linear-gradient(0deg,#7f40ff,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#career>h2 span{font-weight:300}
+#career>div{gap:0!important}
+.tl-row{margin-bottom:50px}
+.tl-row h4{font-size:33px!important;line-height:30px!important;letter-spacing:.8px}
+.tl-row h5{font-size:20px!important;margin:10px 0!important;letter-spacing:.7px}
+.tl-row h3{font-size:48px!important;line-height:45px!important}
+.tl-row>p{font-size:18px!important;font-weight:300!important;line-height:1.5!important;color:#eae5ec!important}
+[data-tl="line"]{width:3px!important;top:-50px!important;margin-left:-1px;background:linear-gradient(to top,#aa42ff 20%,#c2a4ff 50%,transparent 95%)!important;box-shadow:none!important}
+[data-tl="dot"]{width:10px!important;height:10px!important;margin-top:-50px;background:#aa42ff!important;box-shadow:0 0 5px 2px #d29bff,0 0 15px 8px #d097ff,0 0 110px 20px #f2c0ff!important}
+#work{max-width:none!important;padding:6rem 2rem!important}
+#work>p{font-size:3rem!important;font-weight:700;letter-spacing:0!important;color:#eae5ec!important;text-align:center;margin:0 0 4rem!important;position:relative}
+#work>p::after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-30px;width:60px;height:4px;background:var(--acc);border-radius:2px}
+#work>div{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))!important;gap:2rem!important;max-width:1400px;margin-left:auto!important;margin-right:auto!important}
+#work>h3{max-width:1400px;margin-left:auto!important;margin-right:auto!important}
+#work .card{background:#ffffff08!important;border-radius:20px!important;border-color:rgba(255,255,255,.05)!important;padding:1.5rem!important}
+#work .card:hover{transform:translateY(-10px);box-shadow:0 20px 40px #0003;border-color:#ffffff1a!important}
+#work article h2{font-size:1.5rem!important}
+#work article p{font-size:.9rem!important}
+#work article p:nth-of-type(2){font-size:.85rem!important;color:var(--acc)!important}
+#work article>a{align-self:flex-start;padding:.5rem 1rem!important;margin:.5rem 0 1rem!important;background:var(--acc);color:#0b080c!important;border-radius:5px;font-size:.9rem!important}
+#work .art{border-radius:10px!important}
+#stack>h2{font-size:3rem!important;font-weight:700!important}
+#stack{max-width:none!important;padding:6rem 0!important}
+#stack>div[aria-hidden]{width:60px!important;height:4px!important;margin:10px auto 4rem!important}
+.tech-categories{width:100%;max-width:1400px;margin:0 auto;padding:0 2rem;box-sizing:border-box;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem}
+.tech-category{background:#ffffff08;border-radius:20px;padding:2.5rem;border:1px solid rgba(255,255,255,.05);position:relative;overflow:hidden;box-shadow:0 8px 32px #0000001a}
+.tech-category::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(45deg,transparent,rgba(255,255,255,.03),transparent);transform:translate(-100%);transition:transform .6s ease;pointer-events:none}
+.tech-category:hover::before{transform:translate(100%)}
+.tech-category h3{font-size:2rem;font-weight:700;line-height:1.2;margin:0 0 2rem;color:var(--acc);position:relative;display:inline-block}
+.tech-category h3::after{content:"";position:absolute;bottom:-8px;left:0;width:40px;height:3px;background:var(--acc);border-radius:2px;transition:width .3s ease}
+.tech-category:hover h3::after{width:100%}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:2rem}
+.tech-item{display:flex;flex-direction:column;align-items:center;text-align:center;transition:all .3s ease;padding:1.5rem;border-radius:12px;background:#ffffff05;border:1px solid rgba(255,255,255,.03)}
+.tech-item:hover{transform:translateY(-5px);background:#ffffff0d;border-color:#ffffff1a;box-shadow:0 10px 20px #0000001a}
+.tech-icon{width:2.5rem;height:2.5rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;border:1.5px solid currentColor;border-radius:8px;font-size:.8rem;font-weight:700;opacity:.8;transition:all .3s ease}
+.tech-item:hover .tech-icon{transform:scale(1.1);opacity:1;color:var(--acc)}
+.tech-name{font-size:.9rem;font-weight:500}
+.tech-svg{width:2.5rem;height:2.5rem;margin-bottom:1rem;opacity:.8;transition:all .3s ease}
+.tech-item:hover .tech-svg{transform:scale(1.1);opacity:1;color:var(--acc)}
+@media (max-width:1200px){.tech-categories{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}}
+@media (max-width:768px){#stack{padding:4rem 0!important}.tech-category{padding:2rem}.tech-category h3{font-size:1.75rem;margin-bottom:1.5rem}.tech-grid{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:1.5rem}.tech-item{padding:1rem}.tech-icon,.tech-svg{width:2rem;height:2rem}}
+@media (max-width:480px){.tech-category h3{font-size:1.5rem}.tech-grid{grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:1rem}.tech-icon,.tech-svg{width:1.75rem;height:1.75rem}.tech-name{font-size:.8rem}}
+#contact{margin:100px auto!important;padding:0 0 80px!important;display:grid!important;grid-template-columns:1fr 1.3fr;gap:50px!important;align-items:start}
+#contact h4{font-size:14px!important;font-weight:600!important;letter-spacing:1.5px!important;color:var(--acc)!important;margin:0 0 8px!important}
+#contact a{font-size:18px!important}
+#contact h4+div a{font-size:20px!important}
+#contact form{border-radius:24px!important;padding:36px!important;gap:20px!important;background:#120e1abf!important;border-color:rgba(255,255,255,.12)!important}
+#contact form h4{font-size:20px!important;letter-spacing:0!important;color:#fff!important;margin:0!important}
+#contact form p{font-size:13px!important;margin-top:4px!important}
+.send{font-size:14px!important;font-weight:700!important;padding:14px!important}
+footer{padding:30px 0 48px!important;border-top:1px solid rgba(255,255,255,.1)}
+@media (min-width:768px){#home h1{font-size:40px!important;line-height:35px!important}#home>div:nth-of-type(1) h2,#home h3{font-size:25px!important}#home>div:nth-of-type(3) h2{font-size:45px!important}#home>div:nth-of-type(3) h2+h2{font-size:55px!important}#about{padding:50px 0!important;min-height:min(70vh,660px)}#about h3{font-size:32px!important}#about p{font-size:20px!important;line-height:1.8!important}}
+@media (min-width:901px){.tl-row{gap:0!important;justify-content:space-between!important}.tl-row>div{flex:0 0 40%!important;gap:50px!important;flex-wrap:nowrap!important}.tl-row>p{flex:0 0 40%!important}}
+@media (min-width:1025px){#home{min-height:min(100vh,900px)!important;gap:0!important;justify-content:center!important}#home>div:nth-of-type(1){flex:0 0 30%!important;text-align:right}#home>div:nth-of-type(2){flex:0 0 40%!important}#home>div:nth-of-type(3){flex:0 0 30%!important;text-align:left!important}#about{padding:60px 0!important;min-height:min(80vh,760px)}#about h3{font-size:35px!important}#about p{font-size:22px!important;line-height:1.9!important}[data-sec="what"]{padding:0!important;gap:0!important;min-height:min(100vh,900px)!important}[data-sec="what"]>h2{flex:0 0 50%!important;display:flex;justify-content:flex-start;padding-left:4%;box-sizing:border-box;margin-bottom:0!important}.wbs{flex:0 0 450px!important;margin:0 max(0px,calc(25% - 325px)) 0 0!important}}
+@media (min-width:1200px){.nav{padding:30px 0!important}.nav a{font-size:15px!important}.nav nav{gap:8px 36px!important}}
+@media (min-width:1601px){#career{width:1300px}#home h1{font-size:60px!important;line-height:55px!important}#home>div:nth-of-type(1) h2,#home h3{font-size:35px!important}#home>div:nth-of-type(3) h2{font-size:65px!important}#home>div:nth-of-type(3) h2+h2{font-size:75px!important}}
+@media (max-width:1400px){#career{width:900px}#career>h2{font-size:50px!important;line-height:50px!important}.tl-row h4{font-size:22px!important;line-height:24px!important}.tl-row h5{font-size:17px!important}.tl-row h3{font-size:40px!important}.tl-row>p{font-size:14px!important}}
+@media (min-width:901px) and (max-width:1400px){.tl-row>div,.tl-row>p{flex-basis:45%!important}.tl-row>div{gap:20px!important}}
+@media (max-width:900px){#career{width:500px;max-width:94%!important}#contact{grid-template-columns:1fr;gap:40px!important}}
+@media (max-width:768px){#work{padding:4rem 1rem!important}#work>p,#stack>h2{font-size:2.5rem!important}#work article h2{font-size:1.3rem!important}}
+@media (hover:none),(max-width:760px){.wbs{height:auto !important}.wb{flex:none!important;overflow:visible!important;padding:28px!important}.wb h5,.wb h5+div{opacity:1}[data-cursor]{display:none}}
+@media (prefers-reduced-motion:reduce){.swap,[data-tl="dot"]{animation:none}}
+.pfp{transition:opacity .4s}[data-ready] .pfp{opacity:0}
+@keyframes blink{50%{opacity:0}}
+@keyframes sFlip{to{transform:translateY(-91.667%)}}
+@keyframes sCover{0%,30%{opacity:0}42%,100%{opacity:1}}
+@keyframes sPages{to{background-position-y:-600px}}
+@keyframes sInk{0%,72%{-webkit-text-fill-color:transparent}100%{-webkit-text-fill-color:#0b080c}}
+@keyframes sZoom{from{transform:scale(2.6)}to{transform:scale(1)}}
+@keyframes sNameIn{from{opacity:0;transform:scale(1.14,1.42)}to{opacity:1;transform:scale(1,1.25)}}
+@keyframes sName{from{opacity:0;letter-spacing:.5em}to{opacity:1;letter-spacing:.03em}}
+@keyframes sUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sOut{0%,86%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.splash{overflow:hidden;animation:sOut 3.8s ease forwards}
+.splash-zoom,.splash-flip,.splash-cover,.splash-name{will-change:transform,opacity;backface-visibility:hidden}
+.splash-flip>div{background:#1a1520!important;color:#c2a4ff!important}
+.splash-flip>div:nth-child(4n+1){background:#241c2e!important;color:#eae5ec!important}
+.splash-flip img{opacity:.5}
+.splash-zoom{animation:sZoom 2.2s cubic-bezier(.3,0,.2,1) both}
+.splash-flip{animation:sFlip 1.5s cubic-bezier(.3,0,.3,1) both}
+.splash-cover{animation:sCover 2.6s linear both}
+.splash-name{font-weight:900!important;letter-spacing:.02em;display:inline-block;animation:sNameIn .7s .85s cubic-bezier(.2,.7,.2,1) both}
+.splash-tag{animation:sUp .6s 1.9s ease both}
+@media (prefers-reduced-motion:reduce){.splash{display:none !important}}
+@media (max-width:760px){.tl-line{display:none}.tl-row{gap:8px !important}.tl-row>div{flex-basis:100% !important;text-align:left !important}}
+</style>
+<style>html{scroll-behavior:smooth;background:#0b080c}</style>
 </head>
-<body class="bg-night text-slate-100 font-body">
-    <div class="grain"></div>
-    <div class="glow glow-one"></div>
-    <div class="glow glow-two"></div>
-    <div class="relative">
-        <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-4">
-            <nav class="nav-shell flex flex-wrap items-center justify-between gap-4">
-                <div class="nav-header">
-                    <a class="nav-brand" href="#hero">Manas Portfolio</a>
-                    <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navContent">
-                        <span class="nav-toggle-line"></span>
-                        <span class="sr-only">Toggle navigation</span>
-                    </button>
-                </div>
-                <div class="nav-content" id="navContent" aria-hidden="false">
-                <div class="nav-links flex flex-wrap items-center gap-6 text-sm uppercase tracking-widest">
-                    <a href="#about" class="hover:text-accent">About</a>
-                    <a href="#experience" class="hover:text-accent">Experience</a>
-                    <a href="#projects" class="hover:text-accent">Projects</a>
-                    <a href="#apps" class="hover:text-accent">Apps</a>
-                    <a href="#contact" class="hover:text-accent">Contact</a>
-                </div>
-                <div class="nav-actions flex items-center gap-3">
-                    <button id="themeToggle" class="rounded-full border border-white/20 px-4 py-2 text-xs tracking-widest uppercase">Light</button>
-                    <a href="#contact" class="btn-primary">Contact Me </a>
-                </div>
-                </div>
-            </nav>
-        </header>
+<body>
+<div style="--acc: #c2a4ff; background: #0b080c; color: #eae5ec; font-family: Geist, system-ui, sans-serif; overflow-x: clip; position: relative">
+<div data-cursor="1" aria-hidden="true" style="position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border: 1px solid var(--acc); border-radius: 50%; pointer-events: none; z-index: 60; opacity: 0"></div>
 
-        <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-24 lg:space-y-32 pb-16 sm:pb-24" id="hero">
-            <section class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-start">
-                <div class="space-y-8">
-                    <p class="hero-pill">· Android Developer · AI Explorer · Full-Stack Developer</p>
-                    <h1 class="hero-title">
-                        Building <span class="text-glow">intelligent apps</span> that feel <span class="text-glow">crafted</span>, from concept to deployed product.
-                    </h1>
-                    <p class="hero-subhead">
-                        B.Tech CSE student at KIET, Ghaziabad. I build Android apps with Kotlin & Jetpack Compose, train ML models with TensorFlow, and ship full-stack solutions from hackathon idea to production.
-                    </p>
-                    <div class="flex flex-wrap gap-3 sm:gap-4">
-                        <a href="#projects" class="btn-primary">View Work</a>
-                        <a href="#apps" class="btn-ghost">APK Shelf</a>
-                        <a href="my_res117.pdf" class="btn-ghost" download>Latest Resume</a>
-                    </div>
-                    <dl class="metric-grid">
-                        <div class="metric-card">
-                            <dt>Linkedin Connections</dt>
-                            <dd>1100</dd>
-                        </div>
-                        <div class="metric-card">
-                            <dt>Github Followers</dt>
-                            <dd>10</dd>
-                        </div>
-                    </dl>
-                </div>
-                <div class="space-y-6">
-                    <figure class="profile-frame fade-in">
-                        <img src="heaven.jpeg" alt="Portrait of Manas" class="profile-photo">
-                        <figcaption class="sr-only">Product and mobile engineer Manas</figcaption>
-                    </figure>
-                    <div class="card glass p-8 space-y-8">
-                        <div>
-                            <p class="text-xs uppercase tracking-[0.3em] text-slate-400">Now focusing on</p>
-                            <p class="text-2xl font-display">Blockchain healthcare, on-device ML, and defense-grade embedded systems.</p>
-                        </div>
-                        <ul class="space-y-3" id="focusList"></ul>
-                        <div class="border-t border-white/10 pt-6">
-                            <p class="text-sm text-slate-400">Available for</p>
-                            <p class="text-lg font-display">Internships · Open-source contributions · Hackathon collaborations</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section id="about" class="grid gap-10 lg:grid-cols-2 items-start">
-                <div class="space-y-6">
-                    <p class="eyebrow">Profile</p>
-                    <h2 class="section-title">My Strengths </h2>
-                    <p class="text-lg text-slate-300">
-                        From hackathon prototypes to defense-grade projects, I build end-to-end: Android apps, ML pipelines, blockchain systems, and full-stack backends. 400+ competitive programming problems solved.
-                    </p>
-                </div>
-                <div class="grid gap-4">
-                    <div class="card-highlight space-y-3">
-                        <p class="text-sm text-slate-400">Signature strengths</p>
-                        <ul class="chip-list">
-                            <li>Android (Kotlin · Java)</li>
-                            <li>Jetpack Compose · MVVM</li>
-                            <li>TensorFlow · CNNs</li>
-                            <li>FastAPI · Node.js</li>
-                            <li>Blockchain · Solidity</li>
-                            <li>Firebase · Docker</li>
-                        </ul>
-                    </div>
-                    <div class="card-highlight space-y-3">
-                        <p class="text-sm text-slate-400">Additional strengths</p>
-                        <ul class="chip-list">
-                            <li>Competitive Programming</li>
-                            <li>Hackathon prototyping</li>
-                            <li>Research & publishing</li>
-                            <li>Open-source contribution</li>
-                            <li>Cybersecurity (OWASP)</li>
-                            <li>Team collaboration</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+<div class="splash" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: min(100vh, 1000px); z-index: 50; background: #0b080c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; pointer-events: none">
+<div class="splash-zoom" style="display: flex; flex-direction: column; align-items: center; gap: 22px">
+<div style="position: relative; width: min(78vw, 640px); height: 150px; overflow: hidden; border-radius: 6px; background: #1a1520">
+<div class="splash-flip" style="position: absolute; left: 0; top: 0; width: 100%; height: 1200%; display: flex; flex-direction: column; font-size: 54px; font-weight: 700; letter-spacing: 2px">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #1a1520; color: #c2a4ff">REACT NATIVE</div>
+<img src="assets/logos/habibti.png" alt="" style="flex: 1; min-height: 0; width: 100%; object-fit: cover">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #c2a4ff; color: #0b080c">KOTLIN</div>
+<img src="assets/logos/neuroscan.jpg" alt="" style="flex: 1; min-height: 0; width: 100%; object-fit: cover">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #241c2e; color: #eae5ec">HABIBTI</div>
+<img src="mypfp.jpeg" alt="" style="flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 30%">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #c2a4ff; color: #0b080c">NEUROSCAN</div>
+<img src="assets/logos/cropsense.png" alt="" style="flex: 1; min-height: 0; width: 100%; object-fit: cover">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #1a1520; color: #c2a4ff">TENSORFLOW</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #eae5ec; color: #0b080c">CROPSENSE</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #241c2e; color: #eae5ec">MEDILEDGER</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #c2a4ff; color: #0b080c">AWS</div>
+</div>
+<div class="splash-cover" style="position: absolute; inset: 0; background: var(--acc); display: flex; align-items: center; justify-content: center">
+<span class="splash-name" style="font-size: clamp(34px, 7vw, 68px); font-weight: 700; color: #0b080c; text-transform: uppercase; white-space: nowrap; transform: scaleY(1.25)">Manas Kumar</span>
+</div>
+</div>
+<div class="splash-tag" style="display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: 8px; color: #eae5ec"><span style="width: 48px; height: 1px; background: #eae5ec"></span>MOBILE DEVELOPER<span style="width: 48px; height: 1px; background: #eae5ec"></span></div>
+</div>
+</div>
 
-            <section id="experience" class="space-y-8">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="eyebrow">Experience</p>
-                        <h2 class="section-title">Career Highlights</h2>
-                    </div>
-                    <a href="my_res117.pdf" class="btn-link" download>Download my resume PDF</a>
-                </div>
-                <ol id="experienceTimeline" class="timeline"></ol>
-            </section>
-            
-            <section id="open-source" class="card glass p-10 space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <p class="eyebrow">Hackathons & Open Source</p>
-                        <h2 class="text-3xl font-display">Building in public, learning fast</h2>
-                    </div>
-                    <a href="my_res117.pdf" class="btn-ghost" download>See detailed resume</a>
-                </div>
-                <ul class="open-source-list">
-                    <li>
-                        <strong>GIH Hackathon 2025 finalist</strong>
-                        <span>Selected out of 120+ teams at Galgotias College for an Android + AI solution.</span>
-                    </li>
-                    <li>
-                        <strong> 7+ hackathons Participated</strong>
-                        <span>Rapid prototyping across Android, ML, and SaaS workflows.</span>
-                    </li>
-                    <li>
-                        <strong>OSCI 2025 contributor</strong>
-                        <span>Maintaining open-source Android projects totaling 500+ GitHub views.</span>
-                    </li>
-                    <li>
-                        <strong>50+ GSSOC'25 commits </strong>
-                        <span>Contributed to various open-source projects during the GirlScript Summer of Code 2025.</span>
-                    </li>
-                </ul>
-            </section>
 
-            <section id="skills" class="space-y-8">
-                <div class="flex items-center justify-between flex-wrap gap-6">
-                    <div>
-                        <p class="eyebrow">Capabilities</p>
-                        <h2 class="section-title">My Technical Background </h2>
-                    </div>
-                    <div class="flex gap-3 text-sm text-slate-400">
-                        <span>Cloud native</span>
-                        <span>Design systems</span>
-                        <span>Accessibility</span>
-                    </div>
-                </div>
-                <div id="skillsList" class="skills-grid"></div>
-            </section>
+<header class="nav" style="max-width: 1320px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="#home" style="font-size: 16px; font-weight: 700; letter-spacing: 0">MK</a>
+<a href="mailto:manasydv123@gmail.com" style="letter-spacing: 1px; font-weight: 400; font-size: 14px">manasydv123@gmail.com</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px 40px">
+<a href="#about">ABOUT</a>
+<a href="#work">WORK</a>
+<a href="#stack">STACK</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</header>
 
-            <section id="projects" class="space-y-8">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <p class="eyebrow">Selected Work</p>
-                        <h2 class="section-title">Campus-born solutions & prototypes</h2>
-                        <p class="text-slate-300 mt-2 text-base">A collection of college-built products tackling real problems—from health access to agri analytics—each crafted end-to-end and validated with peers.</p>
-                    </div>
-                    <button id="projectFilter" class="btn-ghost">Filter by impact</button>
-                </div>
-                <div id="projectGallery" class="project-grid"></div>
-            </section>
+<div data-journey="1" style="position: relative">
+<div class="stage-wrap"><div class="stage"><canvas id="avatarCanvas" role="img" aria-label="3D character of Manas Kumar: his head follows the pointer, and on scroll he turns, moves aside and codes at a desk" style="display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, #000 88%, transparent 100%)"></canvas></div></div>
+<section id="home" data-sec="hero" style="max-width: 1320px; margin: 0 auto; padding: 40px 40px 80px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; min-height: 640px; position: relative">
+<div data-fade="hero" style="flex: 1 1 280px; position: relative; z-index: 2">
+<h2 style="margin: 0; font-size: clamp(22px, 2.2vw, 32px); font-weight: 300; color: var(--acc)">Hello! I'm</h2>
+<h1 style="margin: 8px 0 0; font-size: clamp(44px, 4.6vw, 68px); font-weight: 500; line-height: 1.02; letter-spacing: 2px; text-transform: uppercase">Manas<br>Kumar</h1>
+</div>
+<div style="flex: 0 1 380px; position: relative; display: flex; justify-content: center; align-items: center; min-height: 440px">
+<div aria-hidden="true" data-fade="hero" style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(194,164,255,0.55) 0%, rgba(194,164,255,0.12) 45%, rgba(11,8,12,0) 70%); filter: blur(20px)"></div>
+<div data-slot="1" style="position: relative; width: 100%; max-width: 380px; height: 460px; display: flex; align-items: center; justify-content: center">
+<img class="pfp" src="mypfp.jpeg" alt="Manas Kumar" style="width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(194,164,255,0.5)">
+</div>
+</div>
+<div data-fade="hero" style="flex: 1 1 280px; text-align: right; position: relative; z-index: 2">
+<h3 style="margin: 0; font-size: clamp(22px, 2.2vw, 32px); font-weight: 400; color: var(--acc)">A Mobile</h3>
+<h2 style="margin: 4px 0 0; font-size: clamp(44px, 5vw, 76px); font-weight: 600; line-height: 1; height: 1em; overflow: hidden; text-transform: uppercase; letter-spacing: 1px"><span class="swap"><span>Developer</span><span>Engineer</span><span aria-hidden="true">Developer</span></span></h2>
+<h2 aria-hidden="true" style="margin: 0; font-size: clamp(44px, 5vw, 76px); font-weight: 600; line-height: 1; height: 1em; overflow: hidden; text-transform: uppercase; letter-spacing: 1px; color: transparent; -webkit-text-stroke: 1px var(--acc)"><span class="swap"><span>Engineer</span><span>Developer</span><span>Engineer</span></span></h2>
+</div>
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; position: relative; z-index: 2">
+<div style="display: flex; gap: 8px">
+<a href="https://github.com/rookiecoder910" aria-label="GitHub" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75 0 4.305 2.79 7.96 6.66 9.255.486.09.66-.21.66-.465 0-.225-.015-.975-.015-1.77-2.445.45-3.06-.6-3.255-1.155-.11-.285-.585-1.155-.99-1.38-.34-.18-.825-.63-.015-.645.765-.015 1.31.705 1.492.996.87 1.47 2.265 1.05 2.82.795.09-.63.34-1.05.615-1.29-2.16-.24-4.44-1.095-4.44-4.86 0-1.05.375-1.92.99-2.595-.1-.24-.435-1.23.09-2.565 0 0 .81-.255 2.655.99.78-.225 1.62-.33 2.46-.33.84 0 1.68.105 2.46.33 1.845-1.26 2.655-.99 2.655-.99.525 1.335.19 2.325.09 2.565.615.675.99 1.545.99 2.595 0 3.78-2.28 4.62-4.44 4.86.36.315.66.915.66 1.86 0 1.35-.015 2.43-.015 2.76 0 .255.18.57.66.465 3.87-1.305 6.66-4.95 6.66-9.255 0-5.385-4.365-9.75-9.75-9.75Z"/></svg></a>
+<a href="https://www.linkedin.com/in/manas-kumar-yadav-26013a287/" aria-label="LinkedIn" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 9.75H4.31V19h2.63V9.75Zm.255-3.75a1.875 1.875 0 1 0-3.75 0 1.875 1.875 0 0 0 3.75 0ZM19.687 19h-2.625v-4.781c0-1.14-.024-2.602-1.584-2.602-1.584 0-1.827 1.237-1.827 2.517V19h-2.625V9.75h2.52v1.26h.036c.351-.666 1.206-1.368 2.479-1.368 2.652 0 3.138 1.746 3.138 4.017V19Z"/></svg></a>
+<a href="https://leetcode.com/u/manas_ydv/" aria-label="LeetCode" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></a>
+</div>
+<a href="my_resume-16oct.pdf" download="Manas-Kumar-Resume.pdf" style="font-size: 13px; font-weight: 600; letter-spacing: 5px; padding: 14px 0; display: inline-flex; align-items: center; gap: 10px">RESUME <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div>
+</section>
 
-            <section id="apps" class="space-y-8">
-                <div class="flex items-center justify-between flex-wrap gap-6">
-                    <div>
-                        <p class="eyebrow">App Shelf</p>
-                        <h2 class="section-title">APK links & release notes</h2>
-                    </div>
-                    <a href="https://drive.google.com/drive/folders/1IXSiYtwiXdU_xFhfpRPOF9hvLW_TQkvp?dmr=1&amp;ec=wgc-drive-globalnav-goto" class="btn-primary" target="_blank" rel="noreferrer">All Apps Download via Drive </a>
-                </div>
-                <div id="appShelf" class="app-grid"></div>
-            </section>
+<section id="about" data-sec="about" style="max-width: 1320px; margin: 0 auto; padding: 100px 40px 160px; display: flex; justify-content: flex-end">
+<div data-fade="about" style="flex: 0 1 620px; position: relative; z-index: 2">
+<h3 style="margin: 0 0 24px; font-size: 15px; font-weight: 500; letter-spacing: 6px; text-transform: uppercase; color: var(--acc)">About Me</h3>
+<p style="margin: 0 0 24px; font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; line-height: 1.3">Mobile developer by practice. Curious engineer by nature. A builder at every layer.<span aria-hidden="true" style="color: var(--acc); animation: blink 1s step-end infinite">|</span></p>
+<p style="margin: 0 0 16px; font-size: 19px; font-weight: 300; line-height: 1.65; color: #cfc9d3">I'm Manas Kumar — a Computer Science and Engineering student at KIET Group of Institutions, Ghaziabad. I build applications from the interface people touch to the services that make them work.</p>
+<p style="margin: 0 0 28px; font-size: 19px; font-weight: 300; line-height: 1.65; color: #cfc9d3">My work spans production mobile apps, on-device machine learning, and embedded software. I like taking an idea seriously enough to build it, release it, and keep improving it.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span style="font-size: 14px; padding: 8px 16px; border: 1px solid #3a3440; border-radius: 30px">B.Tech CSE · 2023–2027</span>
+<span style="font-size: 14px; padding: 8px 16px; border: 1px solid #3a3440; border-radius: 30px">CGPA 7.67/10</span>
+<span style="font-size: 14px; padding: 8px 16px; border: 1px solid #3a3440; border-radius: 30px">GIH Hackathon 2025 finalist</span>
+</div>
+</div>
+</section>
 
-            <section class="cta-panel" id="cta">
-                <div class="space-y-4">
-                    <p class="eyebrow">Let's Collaborate</p>
-                    <h2 class="text-3xl font-display">Looking for a driven developer for your team or project?</h2>
-                    <p class="text-slate-300 max-w-2xl">I'm open to internships, freelance projects, hackathon teams, and open-source collaborations. Let's build something impactful together.</p>
-                </div>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="btn-primary">Get in touch</a>
-                    <a href="mailto:manasydv123@gmail.com" class="btn-ghost">Send an email</a>
-                </div>
-            </section>
+<section data-sec="what" style="max-width: 1320px; margin: 0 auto; padding: 60px 40px; box-sizing: border-box; min-height: min(100vh, 860px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px; position: relative; z-index: 2">
+<h2 data-reveal="1" style="flex: 0 1 auto; margin: 0; font-size: clamp(56px, 6vw, 88px); font-weight: 500; line-height: 1.15; letter-spacing: 2px"><span style="display: flex; flex-direction: column"><span>WHAT</span><span>I</span><span style="color: var(--acc)">DO</span></span></h2>
+<div class="wbs" data-reveal="1" style="flex: 0 1 470px; height: 540px; margin-right: 3%">
+<div class="wb">
+<h3 style="margin: 0 0 20px; font-size: 32px; font-weight: 500; letter-spacing: 1px">DEVELOP</h3>
+<h4 style="margin: 0 0 8px; font-size: 13px; font-weight: 400; letter-spacing: 1px; color: #aaa3b0">Description</h4>
+<p style="margin: 0 0 18px; font-size: 14px; font-weight: 300; line-height: 1.45">Mobile and software developer working in React Native and Kotlin. Builds cross-platform apps from scratch — discovery, matching, authentication, AWS face verification — and owns backend integration and release.</p>
+<h5 style="margin: 0 0 12px; font-size: 13px; font-weight: 400; letter-spacing: 1px; color: #aaa3b0">Skillset &amp; tools</h5>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">React Native</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">Kotlin</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">Jetpack Compose</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">TypeScript</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">Node.js</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">AWS</span>
+</div>
+</div>
+<div class="wb">
+<h3 style="margin: 0 0 20px; font-size: 32px; font-weight: 500; letter-spacing: 1px">ENGINEER</h3>
+<h4 style="margin: 0 0 8px; font-size: 13px; font-weight: 400; letter-spacing: 1px; color: #aaa3b0">Description</h4>
+<p style="margin: 0 0 18px; font-size: 14px; font-weight: 300; line-height: 1.45">Applied machine learning and embedded software: on-device models with TensorFlow Lite and YOLOv8, software architecture and hardware abstraction layers for an SDR platform, and blockchain-based health-records research.</p>
+<h5 style="margin: 0 0 12px; font-size: 13px; font-weight: 400; letter-spacing: 1px; color: #aaa3b0">Skillset &amp; tools</h5>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">TensorFlow Lite</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">YOLOv8</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">FastAPI</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">GNU Radio</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">Hyperledger Fabric</span>
+<span style="font-size: 14px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 30px">C++</span>
+</div>
+</div>
+</div>
+</section>
+</div>
 
-            <section id="contact" class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-                <div class="space-y-6">
-                    <p class="eyebrow">Contact</p>
-                    <h2 class="section-title">Let’s build together</h2>
-                    <p class="text-slate-300">Share your goals, target metrics, or a quick Loom. I respond within a day with next steps.</p>
-                    <div class="space-y-3 text-sm text-slate-400">
-                        <p>Work From Home </p>
-                        <p>Email: manasydv123@gmail.com</p>
-                        <p>Contact: +918287190138</p>
-                    </div>
-                </div>
-                <form class="card glass p-8 space-y-6" id="contactForm">
-                    <div>
-                        <label class="form-label" for="name">Name</label>
-                        <input class="form-input" id="name" name="name" required>
-                    </div>
-                    <div>
-                        <label class="form-label" for="email">Email</label>
-                        <input class="form-input" id="email" name="email" type="email" required>
-                    </div>
-                    <div>
-                        <label class="form-label" for="inquiry">Inquiry type</label>
-                        <select id="inquiry" name="inquiry" class="form-input">
-                            <option>General inquiry</option>
-                            <option>Internship opportunity</option>
-                            <option>Freelance project</option>
-                            <option>Hackathon / Collaboration</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="form-label" for="message">Project context</label>
-                        <textarea class="form-input" id="message" name="message" rows="4" required></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary w-full">Send project brief</button>
-                    <p id="formStatus" class="text-xs text-slate-400"></p>
-                </form>
-            </section>
-        </main>
+<section id="career" data-tl="section" style="max-width: 1120px; margin: 0 auto; padding: 100px 40px">
+<h2 data-reveal="1" style="margin: 0 0 80px; text-align: center; font-size: clamp(40px, 4.6vw, 66px); font-weight: 400; line-height: 1.05">My career &amp;<br><span style="color: var(--acc)">experience</span></h2>
+<div style="position: relative; display: flex; flex-direction: column; gap: 64px">
+<div class="tl-line" data-tl="line" aria-hidden="true" style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: linear-gradient(to bottom, var(--acc), rgba(194,164,255,0.15)); box-shadow: 0 0 12px rgba(194,164,255,0.6)"></div>
+<div class="tl-line" data-tl="dot" aria-hidden="true" style="position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -5px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 20px 6px rgba(194,164,255,0.7)"></div>
+<article class="tl-row" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 80px">
+<div style="flex: 1 1 260px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px">
+<div><h4 style="margin: 0; font-size: 26px; font-weight: 500; line-height: 1.2">Software Engineer Intern</h4><h5 style="margin: 6px 0 0; font-size: 16px; font-weight: 400; color: var(--acc)">Short Orbit Technologies</h5></div>
+<h3 style="margin: 0; font-size: 40px; font-weight: 500; line-height: 1">2026</h3>
+</div>
+<p style="flex: 1 1 260px; margin: 0; font-size: 16px; font-weight: 300; line-height: 1.65; color: #cfc9d3">Mar–Present. Designed software architecture and REST API contracts for an SDR platform in a DRDO-collaboration context, connecting RF, FPGA, and application modules. Built hardware abstraction layers so application modules can be developed and tested independently of radio hardware.</p>
+</article>
+<article class="tl-row" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 80px">
+<div style="flex: 1 1 260px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px">
+<div><h4 style="margin: 0; font-size: 26px; font-weight: 500; line-height: 1.2">Mobile Application Developer</h4><h5 style="margin: 6px 0 0; font-size: 16px; font-weight: 400; color: var(--acc)">Habibti Dating Private Limited</h5></div>
+<h3 style="margin: 0; font-size: 40px; font-weight: 500; line-height: 1">2026</h3>
+</div>
+<p style="flex: 1 1 260px; margin: 0; font-size: 16px; font-weight: 300; line-height: 1.65; color: #cfc9d3">Present · Client project. Built a cross-platform dating application from scratch over six months, owning feature development, backend integration, and release. Shipped discovery, matching, authentication, and AWS face verification; continues to maintain production services and Cloudinary media integrations.</p>
+</article>
+<article class="tl-row" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 80px">
+<div style="flex: 1 1 260px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px">
+<div><h4 style="margin: 0; font-size: 26px; font-weight: 500; line-height: 1.2">B.Tech in CSE</h4><h5 style="margin: 6px 0 0; font-size: 16px; font-weight: 400; color: var(--acc)">KIET Group of Institutions</h5></div>
+<h3 style="margin: 0; font-size: 40px; font-weight: 500; line-height: 1">2023</h3>
+</div>
+<p style="flex: 1 1 260px; margin: 0; font-size: 16px; font-weight: 300; line-height: 1.65; color: #cfc9d3">Expected graduation 2027. Studying Computer Science and Engineering in Ghaziabad. GIH Hackathon 2025 finalist and GirlScript Summer of Code contributor. <a href="https://leetcode.com/u/manas_ydv/" style="color: #c2a4ff; text-decoration: underline">222 LeetCode problems solved</a>.</p>
+</article>
+</div>
+</section>
 
-        <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 text-xs text-slate-500 flex flex-col sm:flex-row flex-wrap gap-4 justify-between items-center text-center sm:text-left">
-            <p>© <span id="year"></span> Manas. Built with custom design direction + Tailwind CSS.</p>
-            <div class="flex gap-4 footer-links">
-                <a href="https://github.com/rookiecoder910" class="footer-link" target="_blank" rel="noreferrer">
-                    <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75 0 4.305 2.79 7.96 6.66 9.255.486.09.66-.21.66-.465 0-.225-.015-.975-.015-1.77-2.445.45-3.06-.6-3.255-1.155-.11-.285-.585-1.155-.99-1.38-.34-.18-.825-.63-.015-.645.765-.015 1.31.705 1.492.996.87 1.47 2.265 1.05 2.82.795.09-.63.34-1.05.615-1.29-2.16-.24-4.44-1.095-4.44-4.86 0-1.05.375-1.92.99-2.595-.1-.24-.435-1.23.09-2.565 0 0 .81-.255 2.655.99.78-.225 1.62-.33 2.46-.33.84 0 1.68.105 2.46.33 1.845-1.26 2.655-.99 2.655-.99.525 1.335.19 2.325.09 2.565.615.675.99 1.545.99 2.595 0 3.78-2.28 4.62-4.44 4.86.36.315.66.915.66 1.86 0 1.35-.015 2.43-.015 2.76 0 .255.18.57.66.465 3.87-1.305 6.66-4.95 6.66-9.255 0-5.385-4.365-9.75-9.75-9.75Z" />
-                    </svg>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://www.linkedin.com/in/manas-kumar-yadav-26013a287/" class="footer-link" target="_blank" rel="noreferrer">
-                    <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6.94 9.75H4.31V19h2.63V9.75Zm.255-3.75a1.875 1.875 0 1 0-3.75 0 1.875 1.875 0 0 0 3.75 0ZM19.687 19h-2.625v-4.781c0-1.14-.024-2.602-1.584-2.602-1.584 0-1.827 1.237-1.827 2.517V19h-2.625V9.75h2.52v1.26h.036c.351-.666 1.206-1.368 2.479-1.368 2.652 0 3.138 1.746 3.138 4.017V19Z" />
-                    </svg>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://leetcode.com/u/manas_ydv/" class="footer-link" target="_blank" rel="noreferrer">
-                    <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
-                    </svg>
-                    <span>LeetCode</span>
-                </a>
-            </div>
-        </footer>
-    </div>
+<section id="work" style="max-width: 1120px; margin: 0 auto; padding: 100px 40px">
+<p data-reveal="1" style="margin: 0 0 8px; font-size: 14px; letter-spacing: 6px; color: var(--acc)">MY WORK</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-top: 32px">
 
-    <script src="folio.js" defer></script>
+<article class="card" style="background: #100d12; border: 1px solid #221d26; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">Habibti</h2>
+<p style="margin: 0; font-size: 13px; color: #aaa3b0">Client application · 2026–Present</p>
+<p style="margin: 0; font-size: 13px; color: #cfc9d3">React Native, TypeScript, AWS</p>
+<p style="margin: 4px 0 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #cfc9d3">From a blank canvas to a live mobile app. Profile discovery, matching, and cloud-powered verification.</p>
+<a href="mailto:manasydv123@gmail.com?subject=Habibti%20project%20inquiry" style="font-size: 13px; color: #c2a4ff; padding: 12px 0; margin-top: auto">Discuss the project ↗</a>
+
+<div class="art" style="background: #0b080c; border-radius: 8px; padding: 20px; display: flex; justify-content: center"><img src="assets/logos/habibti.png" alt="Habibti app icon" style="width: 120px; height: 120px; border-radius: 26px; object-fit: cover"></div>
+
+
+</article>
+
+<article class="card" style="background: #100d12; border: 1px solid #221d26; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">NeuroScan</h2>
+<p style="margin: 0; font-size: 13px; color: #aaa3b0">On-device intelligence · 2026</p>
+<p style="margin: 0; font-size: 13px; color: #cfc9d3">Kotlin, Jetpack Compose, TensorFlow Lite</p>
+<p style="margin: 4px 0 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #cfc9d3">YOLOv8 converted to TensorFlow Lite for MRI image analysis on-device, keeping scans on the handset.</p>
+<a href="https://github.com/rookiecoder910/NeuroScan" style="font-size: 13px; color: #c2a4ff; padding: 12px 0; margin-top: auto">View Project ↗</a>
+
+<div class="art" style="background: #0b080c; border-radius: 8px; padding: 20px; display: flex; justify-content: center"><img src="assets/logos/neuroscan.jpg" alt="NeuroScan app icon" style="width: 120px; height: 120px; border-radius: 26px; object-fit: cover"></div>
+
+
+</article>
+
+<article class="card" style="background: #100d12; border: 1px solid #221d26; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">CropSense</h2>
+<p style="margin: 0; font-size: 13px; color: #aaa3b0">Applied machine learning · 2025</p>
+<p style="margin: 0; font-size: 13px; color: #cfc9d3">Kotlin, FastAPI, TensorFlow</p>
+<p style="margin: 4px 0 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #cfc9d3">A CNN trained on PlantVillage across 38 crop-disease classes, served to an Android client through FastAPI.</p>
+<a href="https://github.com/rookiecoder910/cropsense" style="font-size: 13px; color: #c2a4ff; padding: 12px 0; margin-top: auto">View Project ↗</a>
+
+<div class="art" style="background: #0b080c; border-radius: 8px; padding: 20px; display: flex; justify-content: center"><img src="assets/logos/cropsense.png" alt="CropSense app icon" style="width: 120px; height: 120px; border-radius: 26px; object-fit: cover"></div>
+
+
+</article>
+
+<article class="card" style="background: #100d12; border: 1px solid #221d26; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">MediLedger</h2>
+<p style="margin: 0; font-size: 13px; color: #aaa3b0">Research · Patent &amp; paper · 2026</p>
+<p style="margin: 0; font-size: 13px; color: #cfc9d3">Node.js, PostgreSQL, Hyperledger Fabric, IPFS</p>
+<p style="margin: 4px 0 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #cfc9d3">A decentralized health-records system where patient consent, role-based access and encryption keep record access verifiable.</p>
+<a href="mailto:manasydv123@gmail.com?subject=MediLedger" style="font-size: 13px; color: #c2a4ff; padding: 12px 0; margin-top: auto">Ask about the research ↗</a>
+
+
+<div class="art pat" style="background: #0b080c; border-radius: 8px; padding: 20px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; gap: 6px"><span style="font-size: 12px; letter-spacing: 2px; color: #aaa3b0">PATENT APPLICATION</span><span style="font-size: 17px; font-weight: 500; color: #c2a4ff">IN 202611048413 A1</span><span style="font-size: 12px; color: #aaa3b0">Published May 2026</span></div>
+
+</article>
+
+</div>
+<h3 style="margin: 56px 0 20px; font-size: 22px; font-weight: 500">Android app shelf <span style="font-size: 14px; font-weight: 300; color: #aaa3b0">— earlier builds, available to download</span></h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
+
+<a class="card" href="https://drive.google.com/file/d/1kNByN3GYxmPdrzXDcbGHiwHqtWhMn5fq/view?usp=sharing" style="background: #100d12; border: 1px solid #221d26; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px; font-weight: 600">PixelPholio</strong><span style="font-size: 13px; color: #aaa3b0">Portfolio arcade</span><span style="font-size: 13px; color: #c2a4ff; margin-top: 8px">Download APK ↗</span></a>
+
+<a class="card" href="https://drive.google.com/file/d/1iMN5unTNldHOPKienFk2fQ5IOtAJ__16/view?usp=sharing" style="background: #100d12; border: 1px solid #221d26; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px; font-weight: 600">Cognify</strong><span style="font-size: 13px; color: #aaa3b0">Brain training</span><span style="font-size: 13px; color: #c2a4ff; margin-top: 8px">Download APK ↗</span></a>
+
+<a class="card" href="https://drive.google.com/file/d/1n_kOk4AW1W4TfgVGL-Hr5Fl3ajM1dkqU/view?usp=sharing" style="background: #100d12; border: 1px solid #221d26; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px; font-weight: 600">eMediBot</strong><span style="font-size: 13px; color: #aaa3b0">Medication companion</span><span style="font-size: 13px; color: #c2a4ff; margin-top: 8px">Download APK ↗</span></a>
+
+<a class="card" href="https://drive.google.com/file/d/1eUNvZdKOY8FAjmz73wXElkm3Apm_QqCw/view?usp=sharing" style="background: #100d12; border: 1px solid #221d26; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px; font-weight: 600">ShopIt</strong><span style="font-size: 13px; color: #aaa3b0">E-commerce app</span><span style="font-size: 13px; color: #c2a4ff; margin-top: 8px">Download APK ↗</span></a>
+
+</div>
+</section>
+
+<section id="stack" style="max-width: 1120px; margin: 0 auto; padding: 100px 40px">
+<h2 data-reveal="1" style="margin: 0; text-align: center; font-size: 38px; font-weight: 600">My Tech Stack</h2>
+<div aria-hidden="true" style="width: 48px; height: 3px; background: var(--acc); margin: 14px auto 48px; border-radius: 2px"></div>
+<div class="tech-categories" style="display: grid">
+
+<div class="card tech-category">
+<h3>Mobile &amp; Languages</h3>
+<div class="tech-grid">
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 24H0V0h24L12 12Z"></path></svg><span class="tech-name">Kotlin</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.915 0L11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551c-.093.87 1.746 2.611 1.55 3.235c-.198.625-1.304 1.408-1.014 1.939c.1.188.823.011 1.277-.491a13.4 13.4 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232c.372.563.956.911 1.667.911c.397 0 .727-.114 1.024-.264c.298-.149.571-.33.91-.5c.68-.34 1.634-.666 3.53-.604c1.903.062 2.872.39 3.559.704s1.15.664 1.925.664c.767 0 1.395-.336 1.807-.9c.412-.563.631-1.33.72-2.24c.06-.623.055-1.32 0-2.066c.454.45 1.117.604 1.213.424c.29-.53-.816-1.314-1.013-1.937c-.198-.624 1.642-2.366 1.549-3.236c-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942a2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942M8.685 7.983a3.5 3.5 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55s3.55-1.598 3.55-3.55q-.002-.495-.132-.951q.502.143.915.336a43 43 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607c-.082.844-.29 1.51-.606 1.94c-.315.431-.713.651-1.315.651c-.593 0-.932-.27-1.673-.61c-.741-.338-1.825-.694-3.792-.758c-1.974-.064-3.073.293-3.821.669c-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64c-.285-.43-.474-1.101-.545-1.948c-.141-1.693.176-4.069.823-6.614a43 43 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425m-3.382 4.362a.2.2 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a34 34 0 0 0-.547 2.555a4 4 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08c.315-.24 1.679-1.755 2.24-1.781m13.394.01c.562.027 1.926 1.543 2.24 1.783c-.246.438-.58 1.068-1.16 2.08a4 4 0 0 0-.163.309a32 32 0 0 0-.562-2.49a41 41 0 0 0-.482-1.652a.2.2 0 0 1 .127-.03"></path></svg><span class="tech-name">Java</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903c-.526 2.181-.549 3.542 0 5.82c.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095c0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91c1.813.532 3.55.628 5.72 0c1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903c.598-1.793.573-3.518 0-5.819c-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094c-.592 0-1.075-.49-1.075-1.094c0-.601.483-1.088 1.075-1.088"></path></svg><span class="tech-name">Python</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91s.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69s.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91M12 19.11c-3.92 0-7.109-3.19-7.109-7.11s3.19-7.11 7.11-7.11a7.13 7.13 0 0 1 6.156 3.553l-3.076 1.78a3.57 3.57 0 0 0-3.08-1.78A3.56 3.56 0 0 0 8.444 12A3.56 3.56 0 0 0 12 15.555a3.57 3.57 0 0 0 3.08-1.778l3.078 1.78A7.14 7.14 0 0 1 12 19.11m7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"></path></svg><span class="tech-name">C++</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75q.918 0 1.627.111a6.4 6.4 0 0 1 1.306.34v2.458a4 4 0 0 0-.643-.361a5 5 0 0 0-.717-.26a5.5 5.5 0 0 0-1.426-.2q-.45 0-.819.086a2.1 2.1 0 0 0-.623.242q-.254.156-.393.374a.9.9 0 0 0-.14.49q0 .294.156.529q.156.234.443.444c.287.21.423.276.696.41q.41.203.926.416q.705.296 1.266.628q.561.333.963.753q.402.418.614.957q.213.538.214 1.253q0 .986-.373 1.656a3 3 0 0 1-1.012 1.085a4.4 4.4 0 0 1-1.487.596q-.85.18-1.79.18a10 10 0 0 1-1.84-.164a5.5 5.5 0 0 1-1.512-.493v-2.63a5.03 5.03 0 0 0 3.237 1.2q.5 0 .872-.09q.373-.09.623-.25q.249-.162.373-.38a1.02 1.02 0 0 0-.074-1.089a2.1 2.1 0 0 0-.537-.5a5.6 5.6 0 0 0-.807-.444a28 28 0 0 0-1.007-.436q-1.377-.575-2.053-1.405t-.676-2.005q0-.92.369-1.582q.368-.662 1.004-1.089a4.5 4.5 0 0 1 1.47-.629a7.5 7.5 0 0 1 1.77-.201m-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"></path></svg><span class="tech-name">TypeScript</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 0h24v24H0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873c-.736-.345-1.554-.585-1.797-1.14c-.091-.33-.105-.51-.046-.705c.15-.646.915-.84 1.515-.66c.39.12.75.42.976.9c1.034-.676 1.034-.676 1.755-1.125c-.27-.42-.404-.601-.586-.78c-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005c-1.14 1.291-.811 3.541.569 4.471c1.365 1.02 3.361 1.244 3.616 2.205c.24 1.17-.87 1.545-1.966 1.41c-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109c1.74 1.756 6.09 1.666 6.871-1.004c.029-.09.24-.705.074-1.65zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805c0 1.232.063 2.363-.138 2.711c-.33.689-1.18.601-1.566.48c-.396-.196-.597-.466-.83-.855c-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517c.855.51 2.004.675 3.207.405c.783-.226 1.458-.691 1.811-1.411c.51-.93.402-2.07.397-3.346c.012-2.054 0-4.109 0-6.179z"></path></svg><span class="tech-name">JavaScript</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.44 5.559q-1.015 1.748-2.028 3.498q-.055-.023-.111-.043a12.1 12.1 0 0 0-8.68.033C7.537 8.897 5.868 6.026 5.6 5.56a1 1 0 0 0-.141-.19a1.104 1.104 0 0 0-1.768 1.298c1.947 3.37-.096-.216 1.948 3.36c.017.03-.495.263-1.393 1.017C2.9 12.176.452 14.772 0 18.99h24a11.7 11.7 0 0 0-.746-3.068a12.1 12.1 0 0 0-2.74-4.184a12 12 0 0 0-2.131-1.687c.66-1.122 1.312-2.256 1.965-3.385a1.11 1.11 0 0 0-.008-1.12a1.1 1.1 0 0 0-.852-.532c-.522-.054-.939.313-1.049.545m-.04 8.46c.395.593.324 1.331-.156 1.65c-.48.32-1.188.1-1.582-.493s-.324-1.33.156-1.65c.473-.316 1.182-.11 1.582.494m-11.193-.492c.48.32.55 1.058.156 1.65c-.394.593-1.103.815-1.584.495c-.48-.32-.55-1.058-.156-1.65c.4-.603 1.109-.811 1.584-.495"></path></svg><span class="tech-name">Android</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.135.003a2.6 2.6 0 0 0-1.42.344L2.55 5.06a2.6 2.6 0 0 0-.953.967l3.957 2.17a1.8 1.8 0 0 1 .603-.588l4.951-2.86a1.76 1.76 0 0 1 1.76 0l4.951 2.86a1.8 1.8 0 0 1 .526.46l3.921-2.265a2.6 2.6 0 0 0-.816-.744L13.291.347a2.6 2.6 0 0 0-1.152-.34Zm-.145 4.912a1.36 1.36 0 0 0-.68.182L6.36 7.953a1.35 1.35 0 0 0-.454.435l1.92 1.055a1.1 1.1 0 0 1 .31-.275l3.34-1.928a1.05 1.05 0 0 1 1.051 0l3.336 1.928a1 1 0 0 1 .238.199l.018-.01l-.002-.002l1.877-1.08a1.4 1.4 0 0 0-.373-.322l-4.95-2.86a1.36 1.36 0 0 0-.68-.178Zm10.432 1.149l-3.92 2.26a1.76 1.76 0 0 1 .2.812v5.715c0 .627-.332 1.21-.88 1.528l-4.95 2.86a1.8 1.8 0 0 1-.64.214v4.524a2.6 2.6 0 0 0 1.059-.313l8.162-4.713a2.58 2.58 0 0 0 1.289-2.23V7.297a2.6 2.6 0 0 0-.318-1.228Zm-20.937.238a2.6 2.6 0 0 0-.227.99v9.43c0 .918.491 1.767 1.293 2.229l8.162 4.713a2.6 2.6 0 0 0 1.225.336v-4.531a1.76 1.76 0 0 1-.833-.235L6.156 16.38a1.77 1.77 0 0 1-.877-1.528V9.136a1.8 1.8 0 0 1 .131-.676Zm16.67 2.223l-1.89 1.092a1.06 1.06 0 0 1 .124.46v3.856c0 .378-.2.72-.526.907l-3.336 1.93a1 1 0 0 1-.295.107v2.17c.152-.027.304-.078.44-.157l4.949-2.859a1.36 1.36 0 0 0 .68-1.18V9.136a1.36 1.36 0 0 0-.147-.607Zm-12.387.13a1.4 1.4 0 0 0-.088.481v5.715a1.36 1.36 0 0 0 .68 1.18l4.95 2.86c.194.112.412.166.627.177v-2.174a1.05 1.05 0 0 1-.46-.123L8.14 14.843a1.05 1.05 0 0 1-.532-.908v-3.853a1 1 0 0 1 .077-.38l-.034-.013z"></path></svg><span class="tech-name">Jetpack Compose</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236a2.236 2.236 0 0 1-2.236-2.236a2.236 2.236 0 0 1 2.235-2.236a2.236 2.236 0 0 1 2.236 2.236m2.648-10.69c-1.346 0-3.107.96-4.888 2.622c-1.78-1.653-3.542-2.602-4.887-2.602c-.41 0-.783.093-1.106.278c-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03c-.704 3.113-.39 5.588.988 6.38c.32.187.69.275 1.102.275c1.345 0 3.107-.96 4.888-2.624c1.78 1.654 3.542 2.603 4.887 2.603c.41 0 .783-.09 1.106-.275c1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032c.704-3.11.39-5.587-.988-6.38a2.17 2.17 0 0 0-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127c.666.382.955 1.835.73 3.704c-.054.46-.142.945-.25 1.44a23.5 23.5 0 0 0-3.107-.534A24 24 0 0 0 12.769 4.7c1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28c-.686.72-1.37 1.537-2.02 2.442a23 23 0 0 0-3.113.538a15 15 0 0 1-.254-1.42c-.23-1.868.054-3.32.714-3.707c.19-.09.4-.127.563-.132zm4.882 3.05q.684.704 1.36 1.564c-.44-.02-.89-.034-1.345-.034q-.691-.001-1.36.034c.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093q.61.874 1.183 1.86q.557.961 1.018 1.946c-.308.655-.646 1.31-1.013 1.95c-.38.66-.773 1.288-1.18 1.87a25.6 25.6 0 0 1-4.412.005a27 27 0 0 1-1.183-1.86q-.557-.961-1.018-1.946a25 25 0 0 1 1.013-1.954c.38-.66.773-1.286 1.18-1.868A25 25 0 0 1 12 8.098zm-3.635.254c-.24.377-.48.763-.704 1.16q-.336.585-.635 1.174c-.265-.656-.49-1.31-.676-1.947c.64-.15 1.315-.283 2.015-.386zm7.26 0q1.044.153 2.006.387c-.18.632-.405 1.282-.66 1.933a26 26 0 0 0-1.345-2.32zm3.063.675q.727.226 1.375.498c1.732.74 2.852 1.708 2.852 2.476c-.005.768-1.125 1.74-2.857 2.475c-.42.18-.88.342-1.355.493a24 24 0 0 0-1.1-2.98c.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98a23 23 0 0 0-1.086 2.964c-.484-.15-.944-.318-1.37-.5c-1.732-.737-2.852-1.706-2.852-2.474s1.12-1.742 2.852-2.476c.42-.18.88-.342 1.356-.494m11.678 4.28c.265.657.49 1.312.676 1.948c-.64.157-1.316.29-2.016.39a26 26 0 0 0 1.341-2.338zm-9.945.02c.2.392.41.783.64 1.175q.345.586.705 1.143a22 22 0 0 1-2.006-.386c.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423c.23 1.868-.054 3.32-.714 3.708c-.147.09-.338.128-.563.128c-1.012 0-2.514-.807-4.11-2.28c.686-.72 1.37-1.536 2.02-2.44c1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532c.66.905 1.345 1.727 2.035 2.446c-1.595 1.483-3.092 2.295-4.11 2.295a1.2 1.2 0 0 1-.553-.132c-.666-.38-.955-1.834-.73-3.703c.054-.46.142-.944.25-1.438zm4.56.64q.661.032 1.345.034q.691.001 1.36-.034c-.44.572-.895 1.095-1.345 1.565q-.684-.706-1.36-1.565"></path></svg><span class="tech-name">React Native</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 20.084c.043.53.23 1.063.718 1.778c.58.849 1.576 1.315 2.303.567c.49-.505 5.794-9.776 8.35-13.29a.76.76 0 0 1 1.248 0c2.556 3.514 7.86 12.785 8.35 13.29c.727.748 1.723.282 2.303-.567c.57-.835.728-1.42.728-2.046c0-.426-8.26-15.798-9.092-17.078c-.8-1.23-1.044-1.498-2.397-1.542h-1.032c-1.353.044-1.597.311-2.398 1.542C8.267 3.991.33 18.758 0 19.77Z"></path></svg><span class="tech-name">Expo</span></div>
+
+</div>
+</div>
+
+<div class="card tech-category">
+<h3>Backend &amp; Tools</h3>
+<div class="tech-grid">
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.998 24c-.321 0-.641-.084-.922-.247L8.14 22.016c-.438-.245-.224-.332-.08-.383c.585-.203.703-.25 1.328-.604c.065-.037.151-.023.218.017l2.256 1.339a.29.29 0 0 0 .272 0l8.795-5.076a.28.28 0 0 0 .134-.238V6.921a.28.28 0 0 0-.137-.242l-8.791-5.072a.28.28 0 0 0-.271 0L3.075 6.68a.28.28 0 0 0-.139.241v10.15a.27.27 0 0 0 .139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745c-.508 0-.909 0-2.026-.551L2.28 18.675a1.86 1.86 0 0 1-.922-1.604V6.921c0-.659.353-1.275.922-1.603L11.075.236a1.93 1.93 0 0 1 1.848 0l8.794 5.082c.57.329.924.944.924 1.603v10.15a1.86 1.86 0 0 1-.924 1.604l-8.794 5.078c-.28.163-.599.247-.925.247m7.101-10.007c0-1.9-1.284-2.406-3.987-2.763c-2.731-.361-3.009-.548-3.009-1.187c0-.528.235-1.233 2.258-1.233c1.807 0 2.473.389 2.747 1.607a.254.254 0 0 0 .247.199h1.141a.26.26 0 0 0 .186-.081a.26.26 0 0 0 .067-.196c-.177-2.098-1.571-3.076-4.388-3.076c-2.508 0-4.004 1.058-4.004 2.833c0 1.925 1.488 2.457 3.895 2.695c2.88.282 3.103.703 3.103 1.269c0 .983-.789 1.402-2.642 1.402c-2.327 0-2.839-.584-3.011-1.742a.255.255 0 0 0-.253-.215h-1.137a.25.25 0 0 0-.254.253c0 1.482.806 3.248 4.655 3.248c2.788.001 4.386-1.096 4.386-3.013"></path></svg><span class="tech-name">Node.js</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .039c-6.627 0-12 5.354-12 11.96c-.001 6.606 5.372 11.963 12 11.962S24.001 18.605 24 12S18.627.039 12 .039m-.829 5.415h7.55l-7.58 5.329h5.182L5.28 18.543l5.891-13.088"></path></svg><span class="tech-name">FastAPI</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.693 10.706l-4.73-8.185c-.41-.71-1.417-1.294-2.24-1.294h-9.45c-.82 0-1.831.584-2.24 1.294L.306 10.706c-.41.71-.41 1.873 0 2.584l4.725 8.189c.41.71 1.417 1.294 2.24 1.294h9.455c.82 0 1.826-.584 2.24-1.294l4.726-8.19c.41-.71.41-1.873 0-2.583zM10.976 5.755c0-.537.438-.975.974-.975s.975.438.975.975v5.821a.976.976 0 0 1-1.948 0zm.974 12.43a6.616 6.616 0 0 1-6.607-6.609A6.64 6.64 0 0 1 8.01 6.272a.866.866 0 0 1 1.214.18a.866.866 0 0 1-.178 1.213a4.876 4.876 0 0 0 5.812 7.827a4.88 4.88 0 0 0 1.967-3.916a4.9 4.9 0 0 0-1.986-3.925a.87.87 0 0 1-.183-1.214a.87.87 0 0 1 1.214-.183a6.63 6.63 0 0 1 2.687 5.322a6.613 6.613 0 0 1-6.608 6.608"></path></svg><span class="tech-name">Spring Boot</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7H5a2 2 0 0 0-2 2v8h2v-4h2v4h2V9a2 2 0 0 0-2-2m0 4H5V9h2m7-2h-4v10h2v-4h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2m0 4h-2V9h2m6 0v6h1v2h-4v-2h1V9h-1V7h4v2Z"></path></svg><span class="tech-name">REST</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.593 1.008L5.725 2.067a.671.671 0 0 0-.688-.585a.72.72 0 0 0-.71.71c0 .256.14.455.326.58L.106 12.636l-.047.044c-.06.06-.059.06-.059.12c0 0 0 .058.059.058l6.338 8.974a.716.716 0 0 0-.175.449c0 .415.355.71.71.71a.68.68 0 0 0 .705-.666l10.66-1.04l.132.048a.226.226 0 0 0 .052-.065c.037-.004.068-.014.068-.054l4.55-9.876c.062.018.125.039.19.039c.356 0 .711-.355.711-.71a.72.72 0 0 0-.71-.713a.693.693 0 0 0-.263.054L16.71 1.067c-.06-.06-.06-.06-.118-.06zm-.522.28l-4.952 2.711l-5.434-1.598a.962.962 0 0 0 .045-.15zm.404.016l1.36 5.907l-3.115-1.933a.944.944 0 0 0 .154-.36a.72.72 0 0 0-.71-.71a.71.71 0 0 0-.667.49l-2.07-.608zm.272.244l6.062 8.607c-.03.028-.052.06-.076.093l-4.676-2.9zm-11.094.944l5.339 1.577l-3.644 1.995l-1.876-3.339a.802.802 0 0 0 .18-.233zm-.38.363L7.118 6.14l.012.059l-2.093 1.917V2.903a.625.625 0 0 0 .236-.048zm-.43.01c.044.014.09.023.135.027v5.28L.561 12.22zm6.456 1.295l2.176.643c-.008.039-.024.076-.024.115c0 .166.067.304.158.42l-2.53 2.188l-3.564-1.278zm2.339 1.22a.72.72 0 0 0 .525.25c.022 0 .043-.005.065-.008l.625 3.257l-3.723-1.334zm.999.018l3.245 2.017l.64 2.779l-3.598-1.29l-.62-3.295a.71.71 0 0 0 .333-.211zM7.407 6.4l3.527 1.251l-2.803 2.424zm-.22.088l.748 3.756l-2.38 2.056a.705.705 0 0 0-.518-.211V8.457zm10.916 1.065l4.545 2.826c-.015.033-.022.066-.032.1l-3.917-.285zm-7.118.117l3.902 1.384l.707 3.69l-3.077 2.64l-3.584-1.238l-.793-4.023zm-6.007.84v3.585a.72.72 0 0 0-.652.705a.72.72 0 0 0 .711.711c.03 0 .056-.013.085-.017l.407 2.147l-5.174-2.9zm9.98.568l3.471 1.233l-2.79 2.394zm-7.014 1.214l.752 3.772l-3.015-1.041a.955.955 0 0 0 .067-.223a.708.708 0 0 0-.17-.466zm10.78.14l3.858.283a.67.67 0 0 0 .117.321l-4.068 3.644zm-.181.138l-.095 4.273l-1.566 1.403a.72.72 0 0 0-.468-.186c-.05 0-.093.017-.14.025l-.576-3.068zm4.273.618c.026.024.059.037.088.057l-4.407 9.576l.13-5.94zm-7.162 1.866l.582 3.038a.654.654 0 0 0-.483.412l-2.932-1.014zm-10.008.055l3.07 1.062l.73 3.664l-3.838-2.15l-.427-2.204a.713.713 0 0 0 .465-.372zm-5.123.012l5.07 2.85l1.075 5.653c-.03.013-.054.034-.081.05zm8.43 1.132l3.482 1.202l-2.775 2.382zm9.491.788l-.133 5.997l-5.669-2.02l3.198-1.855a.72.72 0 0 0 .574.32a.722.722 0 0 0 .712-.713a.676.676 0 0 0-.162-.426zm-5.704.519l2.996 1.035c-.013.058-.032.112-.032.175c0 .11.028.21.071.301L12.5 18.967l-2.633-.937zm-7.069.456l3.786 2.13l-2.213 3.493a.687.687 0 0 0-.492-.043zm3.984 2.217l2.553.903l-4.706 2.723c-.025-.035-.047-.073-.08-.103zm2.697.954l5.533 1.955l-10.274.957c-.011-.047-.022-.094-.042-.137Z"></path></svg><span class="tech-name">Hyperledger Fabric</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L1.608 6v12L12 24l10.392-6V6zm-1.073 1.445a1.8 1.8 0 0 0 2.138 0l7.534 4.35a1.8 1.8 0 0 0 0 .403l-7.535 4.35a1.8 1.8 0 0 0-2.137 0l-7.536-4.35a1.8 1.8 0 0 0 0-.402zM21.324 7.4q.164.12.349.201v8.7a1.8 1.8 0 0 0-1.069 1.852l-7.535 4.35a1.8 1.8 0 0 0-.349-.2l-.009-8.653a1.8 1.8 0 0 0 1.07-1.851zm-18.648.048l7.535 4.35a1.8 1.8 0 0 0 1.069 1.852v8.7q-.186.081-.349.202l-7.535-4.35a1.8 1.8 0 0 0-1.069-1.852v-8.7a2 2 0 0 0 .35-.202z"></path></svg><span class="tech-name">IPFS</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19l2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63L10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"></path></svg><span class="tech-name">Git</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428c6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099m2.471 7.485a.86.86 0 0 0-.593.25l-4.453 4.453l-.307-.307l-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753m-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032a.06.06 0 0 1 .01-.073l.645-.645zm-2.803-.459l1.172-1.172l.879.878l-1.979.426a.074.074 0 0 1-.085-.039a.07.07 0 0 1 .013-.093m-3.646 6.058a.076.076 0 0 1-.069-.083a.1.1 0 0 1 .022-.046h.002l.946-.946l1.222 1.222zm2.425-1.256a.23.23 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934l-.294-.295l3.762-3.758l1.82-.393l.874.874c-1.255 1.102-2.971 2.201-5.1 3.268m5.279-3.428h-.002l-.839-.839l4.699-4.125a1 1 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091m3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.12.12 0 0 0 0 .169l1.247 1.247a1.82 1.82 0 0 1-2.093-.343m2.578 0a1.7 1.7 0 0 1-.271.218h-.001l-1.207-1.207l1.533-1.533c.661.72.637 1.832-.054 2.522m-.1-1.544a.14.14 0 0 0-.053.157a.42.42 0 0 1-.053.45a.14.14 0 0 0 .023.197a.14.14 0 0 0 .084.03a.14.14 0 0 0 .106-.05a.69.69 0 0 0 .087-.751a.14.14 0 0 0-.194-.033"></path></svg><span class="tech-name">Postman</span></div>
+
+</div>
+</div>
+
+<div class="card tech-category">
+<h3>Data &amp; Cloud</h3>
+<div class="tech-grid">
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.56 14.723a.5.5 0 0 0-.057-.12q-.21-.395-1.007-.231c-1.654.34-2.294.13-2.526-.02c1.342-2.048 2.445-4.522 3.041-6.83c.272-1.05.798-3.523.122-4.73a1.6 1.6 0 0 0-.15-.236C21.693.91 19.8.025 17.51.001c-1.495-.016-2.77.346-3.116.479a10 10 0 0 0-.516-.082a8 8 0 0 0-1.312-.127c-1.182-.019-2.203.264-3.05.84C8.66.79 4.729-.534 2.296 1.19C.935 2.153.309 3.873.43 6.304c.041.818.507 3.334 1.243 5.744q.69 2.26 1.433 3.582q.83 1.493 1.714 1.79c.448.148 1.133.143 1.858-.729a56 56 0 0 1 1.945-2.206c.435.235.906.362 1.39.377v.004a11 11 0 0 0-.247.305c-.339.43-.41.52-1.5.745c-.31.064-1.134.233-1.146.811a.6.6 0 0 0 .091.327c.227.423.922.61 1.015.633c1.335.333 2.505.092 3.372-.679c-.017 2.231.077 4.418.345 5.088c.221.553.762 1.904 2.47 1.904q.375.001.829-.094c1.782-.382 2.556-1.17 2.855-2.906c.15-.87.402-2.875.539-4.101c.017-.07.036-.12.057-.136c0 0 .07-.048.427.03l.044.007l.254.022l.015.001c.847.039 1.911-.142 2.531-.43c.644-.3 1.806-1.033 1.595-1.67M2.37 11.876c-.744-2.435-1.178-4.885-1.212-5.571c-.109-2.172.417-3.683 1.562-4.493c1.837-1.299 4.84-.54 6.108-.13l-.01.01C6.795 3.734 6.843 7.226 6.85 7.44c0 .082.006.199.016.36c.034.586.1 1.68-.074 2.918c-.16 1.15.194 2.276.973 3.089q.12.126.252.237c-.347.371-1.1 1.193-1.903 2.158c-.568.682-.96.551-1.088.508c-.392-.13-.813-.587-1.239-1.322c-.48-.839-.963-2.032-1.415-3.512m6.007 5.088a1.6 1.6 0 0 1-.432-.178c.089-.039.237-.09.483-.14c1.284-.265 1.482-.451 1.915-1a8 8 0 0 1 .367-.443a.4.4 0 0 0 .074-.13c.17-.151.272-.11.436-.042c.156.065.308.26.37.475c.03.102.062.295-.045.445c-.904 1.266-2.222 1.25-3.168 1.013m2.094-3.988l-.052.14c-.133.357-.257.689-.334 1.004c-.667-.002-1.317-.288-1.81-.803c-.628-.655-.913-1.566-.783-2.5c.183-1.308.116-2.447.08-3.059l-.013-.22c.296-.262 1.666-.996 2.643-.772c.446.102.718.406.83.928c.585 2.704.078 3.83-.33 4.736a9 9 0 0 0-.23.546m7.364 4.572q-.024.266-.062.596l-.146.438a.4.4 0 0 0-.018.108c-.006.475-.054.649-.115.87a4.8 4.8 0 0 0-.18 1.057c-.11 1.414-.878 2.227-2.417 2.556c-1.515.325-1.784-.496-2.02-1.221a7 7 0 0 0-.078-.227c-.215-.586-.19-1.412-.157-2.555c.016-.561-.025-1.901-.33-2.646q.006-.44.019-.892a.4.4 0 0 0-.016-.113a2 2 0 0 0-.044-.208c-.122-.428-.42-.786-.78-.935c-.142-.059-.403-.167-.717-.087c.067-.276.183-.587.309-.925l.053-.142c.06-.16.134-.325.213-.5c.426-.948 1.01-2.246.376-5.178c-.237-1.098-1.03-1.634-2.232-1.51c-.72.075-1.38.366-1.709.532a6 6 0 0 0-.196.104c.092-1.106.439-3.174 1.736-4.482a4 4 0 0 1 .303-.276a.35.35 0 0 0 .145-.064c.752-.57 1.695-.85 2.802-.833q.616.01 1.174.081c1.94.355 3.244 1.447 4.036 2.383c.814.962 1.255 1.931 1.431 2.454c-1.323-.134-2.223.127-2.68.78c-.992 1.418.544 4.172 1.282 5.496c.135.242.252.452.289.54c.24.583.551.972.778 1.256c.07.087.138.171.189.245c-.4.116-1.12.383-1.055 1.717a35 35 0 0 1-.084.815c-.046.208-.07.46-.1.766m.89-1.621c-.04-.832.27-.919.597-1.01l.135-.041a1 1 0 0 0 .134.103c.57.376 1.583.421 3.007.134c-.202.177-.519.4-.953.601c-.41.19-1.096.333-1.747.364c-.72.034-1.086-.08-1.173-.151m.57-9.271a7 7 0 0 1-.105 1.001c-.055.358-.112.728-.127 1.177c-.014.436.04.89.093 1.33c.107.887.216 1.8-.207 2.701a4 4 0 0 1-.188-.385a8 8 0 0 0-.325-.617c-.616-1.104-2.057-3.69-1.32-4.744c.38-.543 1.342-.566 2.179-.463m.228 7.013l-.085-.107l-.035-.044c.726-1.2.584-2.387.457-3.439c-.052-.432-.1-.84-.088-1.222c.013-.407.066-.755.118-1.092c.064-.415.13-.844.111-1.35a.6.6 0 0 0 .012-.19c-.046-.486-.6-1.938-1.73-3.253a7.8 7.8 0 0 0-2.688-2.04A9.3 9.3 0 0 1 17.62.746c2.052.046 3.675.814 4.824 2.283a1 1 0 0 1 .067.1c.723 1.356-.276 6.275-2.987 10.54m-8.816-6.116c-.025.18-.31.423-.621.423l-.081-.006a.8.8 0 0 1-.506-.315c-.046-.06-.12-.178-.106-.285a.22.22 0 0 1 .093-.149c.118-.089.352-.122.61-.086c.316.044.642.193.61.418m7.93-.411c.011.08-.049.2-.153.31a.72.72 0 0 1-.408.223l-.075.005c-.293 0-.541-.234-.56-.371c-.024-.177.264-.31.56-.352c.298-.042.612.009.636.185"></path></svg><span class="tech-name">PostgreSQL</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115c-.28-.394-.53-.954-.735-1.44c-.036.495-.055.685-.523 1.184c-.723.566-4.438 3.682-4.74 10.02c-.282 5.912 4.27 9.435 4.888 9.884l.07.05A74 74 0 0 1 11.91 24h.481a29 29 0 0 1 .51-3.07c.417-.296.604-.463.85-.693a11.34 11.34 0 0 0 3.639-8.464c.01-.814-.103-1.662-.197-2.218m-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695c-.381-.045-.765-1.76-.765-2.405"></path></svg><span class="tech-name">MongoDB</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273c.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333c-.04-.047-.046-.094-.08-.14c-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a51 51 0 0 0-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a73 73 0 0 0-.195 4.41H0q.083-2.95.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095q.363 3.024.428 5.53zm4.017-4.08q-.567 3.069-1.492 4.46q-.723 1.074-1.583 1.073q-.228 0-.566-.138v-.494q.166.026.386.026q.402 0 .647-.222q.295-.27.295-.605q0-.233-.23-.944L6.23 14.615h.91l.727 2.36q.247.804.205 1.123q.6-1.598.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5q.136-.113.255-.25q.649-.76.648-2.253q0-2.745-2.155-2.746q-1.056 0-1.65.697q-.646.762-.646 2.245q-.001 1.459.574 2.14q.524.615 1.583.615q.396 0 .725-.098l1.325.772l.36-.622zM15.5 17.588q-.337-.541-.337-1.736q0-2.09 1.27-2.09q.666 0 .977.5q.336.543.336 1.723q0 2.107-1.27 2.108q-.667 0-.978-.5zm-1.658-.425q0 .706-.516 1.156q-.514.45-1.384.45c-.543 0-1.064-.172-1.573-.515l.237-.476q.656.329 1.19.328q.498 0 .783-.22a.75.75 0 0 0 .3-.615c0-.33-.23-.61-.648-.845c-.388-.213-1.163-.657-1.163-.657c-.422-.307-.632-.636-.632-1.177q0-.674.47-1.085q.471-.416 1.22-.415q.769 0 1.4.41l-.213.476a2.7 2.7 0 0 0-1.064-.23q-.425 0-.654.206a.69.69 0 0 0-.248.524c0 .328.234.61.666.85c.393.215 1.187.67 1.187.67c.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188c-.1.04-.26.04-.274.167c.055.053.063.14.11.214c.08.134.218.313.346.407q.208.167.427.31c.26.16.555.255.81.416c.145.094.293.213.44.313c.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214c-.067-.067-.134-.127-.2-.193a3.2 3.2 0 0 0-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106c.227-.06.435-.047.67-.106q.16-.042.32-.094v-.06c-.12-.12-.21-.283-.334-.395a9 9 0 0 0-1.104-.823c-.21-.134-.476-.22-.697-.334c-.08-.04-.214-.06-.26-.127c-.12-.146-.19-.34-.275-.514a18 18 0 0 1-.547-1.163c-.12-.262-.193-.523-.34-.763c-.69-1.137-1.437-1.826-2.586-2.5c-.247-.14-.543-.2-.856-.274c-.167-.008-.334-.02-.5-.027c-.11-.047-.216-.174-.31-.235c-.38-.24-1.364-.76-1.644-.072c-.18.434.267.862.422 1.082c.115.153.26.328.34.5c.047.116.06.235.107.356c.106.294.207.622.347.897c.073.14.153.287.247.413c.054.073.146.107.167.227c-.094.136-.1.334-.154.5c-.24.757-.146 1.693.194 2.25c.107.166.362.534.703.393c.3-.12.234-.5.32-.835c.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555c.206.328.566.668.867.895c.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.5 3.5 0 0 1-.35-.4a9 9 0 0 1-.747-1.218c-.11-.21-.202-.436-.29-.643c-.04-.08-.04-.2-.107-.24c-.1.146-.247.273-.32.453c-.127.288-.14.642-.188 1.01c-.027.007-.014 0-.027.014c-.214-.052-.287-.274-.367-.46c-.2-.475-.233-1.238-.06-1.785c.047-.14.247-.582.167-.716c-.042-.127-.174-.2-.247-.303a2.5 2.5 0 0 1-.24-.427c-.16-.374-.24-.788-.414-1.162c-.08-.173-.22-.354-.334-.513c-.127-.18-.267-.307-.368-.52c-.033-.073-.08-.194-.027-.274c.014-.054.042-.075.094-.09c.088-.072.335.022.422.062c.247.1.455.194.662.334c.094.066.195.193.315.226h.14c.214.047.455.014.655.073c.355.114.675.28.962.46a5.95 5.95 0 0 1 2.085 2.286c.08.154.115.295.188.455c.14.33.313.663.455.982c.14.315.275.636.476.897c.1.14.502.213.682.286c.133.06.34.115.46.188c.23.14.454.3.67.454c.11.076.443.243.463.378"></path></svg><span class="tech-name">MySQL</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"></path></svg><span class="tech-name">Supabase</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569a447 447 0 0 0-1.884-2.245l-.488-.576l-.207-.245l-.113-.133l-.022-.032l-.01-.005L12.57 0l-.609.488a13.34 13.34 0 0 0-3.681 4.64a11.4 11.4 0 0 0-1.043 3.176a12 12 0 0 0-.121.738a11 11 0 0 0-.632-.033l-.059-.003a7.5 7.5 0 0 0-2.28.274l-.317.089l-.163.286a9.6 9.6 0 0 0-1.252 4.416a9.53 9.53 0 0 0 1.583 5.625a9.57 9.57 0 0 0 4.42 3.611l.236.095l.071.025l.003-.001a9.6 9.6 0 0 0 2.941.568q.171.006.342.006a9.5 9.5 0 0 0 3.69-.742l.008.004l.313-.145a9.63 9.63 0 0 0 3.927-3.335a9.6 9.6 0 0 0 1.641-5.042c.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558c-1.135-1.12-1.967-2.352-2.475-3.665c-.543-1.404-.87-2.74-.974-3.975c.48.157.922.366 1.315.622c1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028a7.9 7.9 0 0 1-2.369.273a8 8 0 0 1-.373-.022a9 9 0 0 0 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398a7.4 7.4 0 0 0-2.194-.95a9 9 0 0 1 .089-.713a11.6 11.6 0 0 1 .91-2.765l.004-.008c.177-.358.376-.719.61-1.105l.092-.152l-.003-.001a11.7 11.7 0 0 1 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237c1.291 1.549 2.966 3.583 3.612 4.48c1.277 1.771 1.893 3.579 1.83 5.375a7.97 7.97 0 0 1-3.995 6.641a15.5 15.5 0 0 1-2.539-1.599c.79-1.575.952-3.28.479-5.072zm-2.575 5.397a7.9 7.9 0 0 1-2.09 1.856a6 6 0 0 1-.243-.093l-.065-.026a7.97 7.97 0 0 1-3.635-3.01a7.94 7.94 0 0 1-1.298-4.653a7.9 7.9 0 0 1 .882-3.379q.476-.105.96-.131l.084-.002q.245-.005.478 0q.341.017.677.07c.073 1.513.445 3.145 1.105 4.852c.637 1.644 1.694 3.162 3.144 4.515z"></path></svg><span class="tech-name">Firebase</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.763 10.036q.002.446.088.71c.064.176.144.368.256.576c.04.063.056.127.056.183q.002.12-.152.24l-.503.335a.4.4 0 0 1-.208.072q-.12-.002-.239-.112a2.5 2.5 0 0 1-.287-.375a6 6 0 0 1-.248-.471q-.934 1.101-2.347 1.101c-.67 0-1.205-.191-1.596-.574q-.588-.575-.59-1.533c0-.678.239-1.23.726-1.644c.487-.415 1.133-.623 1.955-.623c.272 0 .551.024.846.064c.296.04.6.104.918.176v-.583q-.001-.909-.375-1.277c-.255-.248-.686-.367-1.3-.367c-.28 0-.568.031-.863.103q-.443.106-.862.272a2 2 0 0 1-.28.104a.5.5 0 0 1-.127.023q-.168.002-.168-.247v-.391c0-.128.016-.224.056-.28a.6.6 0 0 1 .224-.167a4.6 4.6 0 0 1 1.005-.36a4.8 4.8 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647q.66.645.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144a1.8 1.8 0 0 0 .758-.51a1.3 1.3 0 0 0 .272-.512c.047-.191.08-.423.08-.694v-.335a7 7 0 0 0-.735-.136a6 6 0 0 0-.75-.048c-.535 0-.926.104-1.19.32c-.263.215-.39.518-.39.917c0 .375.095.655.295.846c.191.2.47.296.838.296m6.41.862c-.144 0-.24-.024-.304-.08c-.064-.048-.12-.16-.168-.311L7.586 5.55a1.4 1.4 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783q.227-.001.31.08c.065.048.113.16.16.312l1.342 5.284l1.245-5.284q.058-.24.151-.312a.55.55 0 0 1 .32-.08h.638c.152 0 .256.025.32.08c.063.048.12.16.151.312l1.261 5.348l1.381-5.348q.074-.24.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2c0 .04-.009.08-.017.128a1 1 0 0 1-.056.2l-1.923 6.17q-.072.24-.168.311a.5.5 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08c-.063-.056-.119-.16-.15-.32l-1.238-5.148l-1.23 5.14c-.04.16-.087.264-.15.32c-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143c-.399-.096-.71-.2-.918-.32c-.128-.071-.215-.151-.247-.223a.6.6 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247q.072 0 .144.024c.048.016.12.048.2.08q.408.181.878.279c.319.064.63.096.95.096c.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758a.78.78 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.9 1.9 0 0 1-.4-1.158q0-.502.216-.886c.144-.255.335-.479.575-.654c.24-.184.51-.32.83-.415c.32-.096.655-.136 1.006-.136c.175 0 .359.008.535.032c.183.024.35.056.518.088q.24.058.455.127q.216.072.336.144a.7.7 0 0 1 .24.2a.43.43 0 0 1 .071.263v.375q-.002.254-.184.256a.8.8 0 0 1-.303-.096a3.65 3.65 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223s-.375.383-.375.71c0 .224.08.416.24.567c.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767s.367.702.367 1.117c0 .343-.072.655-.207.926a2.2 2.2 0 0 1-.583.703c-.248.2-.543.343-.886.447c-.36.111-.734.167-1.142.167m1.509 3.88c-2.626 1.94-6.442 2.969-9.722 2.969c-4.598 0-8.74-1.7-11.87-4.526c-.247-.223-.024-.527.272-.351c3.384 1.963 7.559 3.153 11.877 3.153c2.914 0 6.114-.607 9.06-1.852c.439-.2.814.287.383.607m1.094-1.246c-.336-.43-2.22-.207-3.074-.103c-.255.032-.295-.192-.063-.36c1.5-1.053 3.967-.75 4.254-.399c.287.36-.08 2.826-1.485 4.007c-.215.184-.423.088-.327-.151c.32-.79 1.03-2.57.695-2.994"></path></svg><span class="tech-name">AWS</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 14.86c0 2.173-1.376 3.974-3.59 4.7l-.1.031V17.99c1.378-.58 2.187-1.727 2.187-3.13a3.684 3.684 0 0 0-3.608-3.669h-.596l-.144-.569a6.5 6.5 0 0 0-6.272-4.97a6.39 6.39 0 0 0-5.81 3.664l-.184.376l-.417.044a4.43 4.43 0 0 0-3.305 2.088a4.43 4.43 0 0 0 1.458 6.095v1.69h-.01l-.149-.068a5.94 5.94 0 0 1-3.366-4.35a5.94 5.94 0 0 1 4.8-6.894a7.88 7.88 0 0 1 6.983-4.15a8.03 8.03 0 0 1 7.59 5.589A5.21 5.21 0 0 1 24 14.86M8.682 13.538h.565a.066.066 0 0 0 .046-.111l-2.209-2.211a.066.066 0 0 0-.093 0l-2.211 2.21a.066.066 0 0 0 .048.112h.556a.066.066 0 0 1 .066.065v5.058c0 .659.534 1.193 1.193 1.193h2.604a.066.066 0 0 0 .046-.112l-.33-.33a1.2 1.2 0 0 1-.348-.839v-4.97a.07.07 0 0 1 .067-.065m9.77 2.546h.566a.066.066 0 0 0 .046-.113l-2.21-2.209l-.002-.001a.064.064 0 0 0-.09.001l-2.211 2.209a.066.066 0 0 0 .046.113h.556a.066.066 0 0 1 .066.066v2.51c0 .66.534 1.193 1.193 1.193h2.606a.066.066 0 0 0 .046-.11l-.33-.33a1.2 1.2 0 0 1-.348-.84V16.15a.066.066 0 0 1 .066-.066m-4.885-1.274h.565a.066.066 0 0 0 .047-.111l-2.21-2.203h-.001a.066.066 0 0 0-.093 0l-2.208 2.207a.066.066 0 0 0 .045.111h.563a.07.07 0 0 1 .066.068v3.779c0 .659.534 1.193 1.192 1.193h2.599a.066.066 0 0 0 .047-.112l-.332-.33a1.2 1.2 0 0 1-.346-.839v-3.695c0-.037.03-.067.066-.068"></path></svg><span class="tech-name">Cloudinary</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5A2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"></path></svg><span class="tech-name">Docker</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.504 0q-.232 0-.48.021c-4.226.333-3.105 4.807-3.17 6.298c-.076 1.092-.3 1.953-1.05 3.02c-.885 1.051-2.127 2.75-2.716 4.521c-.278.832-.41 1.684-.287 2.489a.4.4 0 0 0-.11.135c-.26.268-.45.6-.663.839c-.199.199-.485.267-.797.4c-.313.136-.658.269-.864.68c-.09.189-.136.394-.132.602c0 .199.027.4.055.536c.058.399.116.728.04.97c-.249.68-.28 1.145-.106 1.484c.174.334.535.47.94.601c.81.2 1.91.135 2.774.6c.926.466 1.866.67 2.616.47c.526-.116.97-.464 1.208-.946c.587-.003 1.23-.269 2.26-.334c.699-.058 1.574.267 2.577.2c.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071s1.592-.536 2.257-1.306c.631-.765 1.683-1.084 2.378-1.503c.348-.199.629-.469.649-.853c.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926c-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.36.36 0 0 0-.19-.064c.431-1.278.264-2.55-.173-3.694c-.533-1.41-1.465-2.638-2.175-3.483c-.796-1.005-1.576-1.957-1.56-3.368c.026-2.152.236-6.133-3.544-6.139m.529 3.405h.013c.213 0 .396.062.584.198c.19.135.33.332.438.533c.105.259.158.459.166.724c0-.02.006-.04.006-.06v.105l-.004-.021l-.004-.024a1.8 1.8 0 0 1-.15.706a.95.95 0 0 1-.213.335a1 1 0 0 0-.088-.042c-.104-.045-.198-.064-.284-.133a1.3 1.3 0 0 0-.22-.066c.05-.06.146-.133.183-.198q.08-.193.088-.402v-.02a1.2 1.2 0 0 0-.061-.4c-.045-.134-.101-.2-.183-.333c-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 0 0-.205.334a1.2 1.2 0 0 0-.09.4v.019q.002.134.02.267c-.193-.067-.438-.135-.607-.202a2 2 0 0 1-.018-.2v-.02a1.8 1.8 0 0 1 .15-.768a1.08 1.08 0 0 1 .43-.533a1 1 0 0 1 .594-.2zm-2.962.059h.036c.142 0 .27.048.399.135c.146.129.264.288.344.465c.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024c-.152.055-.274.135-.393.2q.018-.136.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.6.6 0 0 0-.166-.267a.25.25 0 0 0-.183-.064h-.021c-.071.006-.13.04-.186.132a.55.55 0 0 0-.12.27a1 1 0 0 0-.023.33v.015c.012.135.037.2.08.334c.046.134.098.2.166.268q.014.014.034.024c-.07.057-.117.07-.176.136a.3.3 0 0 1-.131.068a2.6 2.6 0 0 1-.275-.402a1.8 1.8 0 0 1-.155-.667a1.8 1.8 0 0 1 .08-.668a1.4 1.4 0 0 1 .283-.535c.128-.133.26-.2.418-.2m1.37 1.706c.332 0 .733.065 1.216.399c.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.57.57 0 0 1 .016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465c-.276.135-.588.292-1.012.267a1.1 1.1 0 0 1-.448-.067a4 4 0 0 1-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71q-.104-.403.193-.6c.224-.135.38-.271.483-.336c.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601c.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473c.286.534.855 1.659 1.102 3.024c.156-.005.33.018.513.064c.646-1.671-.546-3.467-1.089-3.966c-.22-.2-.232-.335-.123-.335c.59.534 1.365 1.572 1.646 2.757c.13.535.16 1.104.021 1.67c.067.028.135.06.205.067c1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224c-.915-.4-1.646-.336-1.77.465c-.008.043-.013.066-.018.135c-.068.023-.139.053-.209.064c-.43.268-.662.669-.793 1.187c-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35c-1.5 1.072-3.58 1.538-5.348.334a2.7 2.7 0 0 0-.402-.533a1.5 1.5 0 0 0-.275-.333c.182 0 .338-.03.465-.067a.62.62 0 0 0 .314-.334c.108-.267 0-.697-.345-1.163s-.931-.995-1.788-1.521c-.63-.4-.986-.87-1.15-1.396c-.165-.534-.143-1.085-.015-1.645c.245-1.07.873-2.11 1.274-2.763c.107-.065.037.135-.408.974c-.396.751-1.14 2.497-.122 3.854a8.1 8.1 0 0 1 .647-2.876c.564-1.278 1.743-3.504 1.836-5.268c.048.036.217.135.289.202c.218.133.38.333.59.465c.21.201.477.335.876.335q.058.005.11.006c.412 0 .73-.134.997-.268c.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377c.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876c.085.4.154.78.409 1.066c.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595c-.63.401-1.746.712-2.457 1.57c-.618.737-1.37 1.14-2.036 1.191c-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69c.176-.668.428-1.344.463-1.897c.037-.714.076-1.335.195-1.814c.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01q.08 0 .157.014c.376.055.706.333 1.023.752l.91 1.664l.003.003c.243.533.754 1.064 1.189 1.637c.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294c-.645.135-1.52.002-2.395-.464c-.968-.536-2.118-.469-2.857-.602q-.553-.1-.723-.4c-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118c-.055-.401-.083-.71.043-.94c.16-.334.396-.4.69-.533c.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838c.19-.201.38-.336.663-.336m7.159-9.074c-.435.201-.945.535-1.488.535c-.542 0-.97-.267-1.28-.466c-.154-.134-.28-.268-.373-.335c-.164-.134-.144-.333-.074-.333c.109.016.129.134.199.2c.096.066.215.2.36.333c.292.2.68.467 1.167.467c.485 0 1.053-.267 1.398-.466c.195-.135.445-.334.648-.467c.156-.136.149-.267.279-.267c.128.016.034.134-.147.332a8 8 0 0 1-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05c.074-.043.18-.027.26.004c.063 0 .16.067.15.135c-.006.049-.085.066-.135.066c-.055 0-.092-.043-.141-.068c-.052-.018-.146-.008-.163-.065m-.551 0c-.02.058-.113.049-.166.066c-.047.025-.086.068-.14.068c-.05 0-.13-.02-.136-.068c-.01-.066.088-.133.15-.133c.08-.031.184-.047.259-.005c.019.009.036.03.03.05v.02h.003z"></path></svg><span class="tech-name">Linux</span></div>
+
+</div>
+</div>
+
+<div class="card tech-category">
+<h3>ML &amp; Signals</h3>
+<div class="tech-grid">
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.292 5.856L11.54 0v24l-4.095-2.378V7.603l-6.168 3.564l.015-5.31zm21.43 5.311l-.014-5.31L12.46 0v24l4.095-2.378V14.87l3.092 1.788l-.018-4.618l-3.074-1.756V7.603z"></path></svg><span class="tech-name">TensorFlow</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 0H0v24h24zM8.45 5.16l.2.17v6.24l6.46-6.45h1.96l.2.4l-5.14 5.1l5.47 7.94l-.2.3h-1.94l-4.65-6.88l-2.16 2.08v4.6l-.19.2H7l-.2-.2V5.33l.17-.17z"></path></svg><span class="tech-name">Keras</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.292 5.856L11.54 0v24l-4.095-2.378V7.603l-6.168 3.564l.015-5.31zm21.43 5.311l-.014-5.31L12.46 0v24l4.095-2.378V14.87l3.092 1.788l-.018-4.618l-3.074-1.756V7.603z"></path></svg><span class="tech-name">TensorFlow Lite</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.25 0a5.523 5.523 0 0 0-5.52 5.523c0 3.842-3.125 6.967-6.972 6.967a6.96 6.96 0 0 1-4.03-1.26a11.9 11.9 0 0 0 4.759 4.67v2.51c0 3.04 2.428 5.56 5.463 5.59c3.07 0 5.58-2.46 5.58-5.52V15.9c3.64-1.96 6.16-5.8 6.23-10.208v-.165C23.76 2.477 21.28 0 18.25 0M5.758 0A5.526 5.526 0 0 0 .24 5.523a5.52 5.52 0 0 0 5.518 5.517a5.517 5.517 0 0 0 5.512-5.517C11.27 2.477 8.802 0 5.758 0"></path></svg><span class="tech-name">YOLOv8</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10a2 2 0 0 1 2 2a2 2 0 0 1-.47 1.29L16.7 22h-2.13L12 14.93L9.43 22H7.3l3.17-8.71A2 2 0 0 1 10 12a2 2 0 0 1 2-2m0-2a4 4 0 0 0-4 4c0 .5.1 1 .28 1.46l-.88 2.4A6.03 6.03 0 0 1 6 12a6 6 0 0 1 6-6a6 6 0 0 1 6 6c0 1.47-.53 2.81-1.4 3.86l-.88-2.4C15.9 13 16 12.5 16 12a4 4 0 0 0-4-4m0-4a8 8 0 0 0-8 8c0 2.36 1 4.5 2.64 5.94l-.72 2A10 10 0 0 1 2 12A10 10 0 0 1 12 2a10 10 0 0 1 10 10c0 3.23-1.54 6.11-3.92 7.94l-.72-2C19 16.5 20 14.36 20 12a8 8 0 0 0-8-8"></path></svg><span class="tech-name">GNU Radio</span></div>
+
+<div class="tech-item"><svg class="tech-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 21c-3 0-4.19-4.24-5.45-8.72C10.14 9.04 9 5 7.5 5C4.11 5 4 11.93 4 12H2c0-.37.06-9 5.5-9c3 0 4.21 4.25 5.47 8.74C13.83 14.8 15 19 16.5 19c3.44 0 3.53-6.93 3.53-7h2c0 .37-.06 9-5.53 9"></path></svg><span class="tech-name">IQ signal processing</span></div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="contact" style="max-width: 1320px; margin: 0 auto; padding: 100px 40px 60px; display: flex; flex-wrap: wrap; gap: 48px 80px; position: relative">
+<div aria-hidden="true" style="position: absolute; left: 20%; right: 20%; bottom: -160px; height: 260px; background: radial-gradient(ellipse, rgba(194,164,255,0.45), rgba(11,8,12,0) 70%); filter: blur(30px); pointer-events: none"></div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 28px; position: relative">
+<h3 data-reveal="1" style="margin: 0; font-size: clamp(40px, 4.4vw, 60px); font-weight: 400; text-transform: uppercase">Contact</h3>
+<div><h4 style="margin: 0 0 4px; font-size: 12px; font-weight: 500; letter-spacing: 3px; color: #aaa3b0">EMAIL</h4><a href="mailto:manasydv123@gmail.com" style="font-size: 20px; display: inline-block; padding: 10px 0">manasydv123@gmail.com</a></div>
+<div><h4 style="margin: 0 0 4px; font-size: 12px; font-weight: 500; letter-spacing: 3px; color: #aaa3b0">PHONE</h4><a href="tel:+918287190138" style="font-size: 20px; display: inline-block; padding: 10px 0">+91 82871 90138</a></div>
+<div><h4 style="margin: 0 0 4px; font-size: 12px; font-weight: 500; letter-spacing: 3px; color: #aaa3b0">SOCIAL</h4><div style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 20px"><a href="https://github.com/rookiecoder910" style="padding: 10px 0">Github ↗</a><a href="https://www.linkedin.com/in/manas-kumar-yadav-26013a287/" style="padding: 10px 0">LinkedIn ↗</a><a href="https://leetcode.com/u/manas_ydv/" style="padding: 10px 0">LeetCode ↗</a></div></div>
+</div>
+<form id="contactForm" data-reveal="1" style="flex: 1.4 1 380px; position: relative; background: rgba(16,13,18,0.85); border: 1px solid #282629; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 0 40px rgba(194,164,255,0.08)">
+<div><h4 style="margin: 0 0 6px; font-size: 22px; font-weight: 600">Send a Message</h4><p style="margin: 0; font-size: 14px; font-weight: 300; color: #aaa3b0">Have an idea, a project, or a role in mind? Reach out directly!</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">YOUR NAME<input class="field" type="text" name="name" placeholder="Your name"></label>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">YOUR EMAIL<input class="field" type="email" name="email" placeholder="you@example.com"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">SUBJECT<input class="field" type="text" name="subject" placeholder="Project collaboration / Hiring opportunity"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">MESSAGE<textarea class="field" name="message" rows="4" placeholder="Tell me about your project or inquiry..."></textarea></label>
+<button class="send" type="submit" style="min-height: 50px; border: none; border-radius: 12px; background: linear-gradient(90deg, var(--acc), #8b5cf6); color: #0b080c; font: 600 16px Geist, sans-serif; cursor: pointer; box-shadow: 0 0 20px rgba(194,164,255,0.4)">Send Message</button>
+</form>
+</section>
+
+<footer style="max-width: 1320px; margin: 0 auto; padding: 32px 40px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; position: relative">
+<h2 style="margin: 0; font-size: 18px; font-weight: 400">Designed and Developed by <span style="color: var(--acc)">Manas Kumar</span></h2>
+<p style="margin: 0; font-size: 14px; color: #aaa3b0">© 2026 All rights reserved.</p>
+</footer>
+</div>
+<script src="avatar.bundle.js"></script>
+<script>
+(function () {
+  var canvas = document.getElementById('avatarCanvas');
+  if (window.MKAvatar && canvas) {
+    var root = canvas.closest('[data-journey]').parentElement;
+    try { MKAvatar.fx(root); } catch (e) {}
+    try { MKAvatar.mount(canvas, canvas.closest('.stage')); } catch (e) {}
+  }
+  var form = document.getElementById('contactForm');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, lines = [f.message.value, '', f.name.value, f.email.value].join('\n');
+    location.href = 'mailto:manasydv123@gmail.com?subject=' + encodeURIComponent(f.subject.value || 'Hello Manas') + '&body=' + encodeURIComponent(lines);
+  });
+})();
+</script>
 </body>
 </html>

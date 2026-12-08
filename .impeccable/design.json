@@ -1,0 +1,842 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-30T21:01:15.388672+00:00",
+  "title": "Design System: Manas Kumar Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#0071e3",
+        "tonalRamp": [
+          "oklch(15% 0.1933 256.16)",
+          "oklch(26% 0.1933 256.16)",
+          "oklch(38% 0.1933 256.16)",
+          "oklch(49% 0.1933 256.16)",
+          "oklch(61% 0.1933 256.16)",
+          "oklch(72% 0.1933 256.16)",
+          "oklch(84% 0.1933 256.16)",
+          "oklch(95% 0.1933 256.16)"
+        ]
+      },
+      "link-blue": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "canonical": "#0066cc",
+        "tonalRamp": [
+          "oklch(15% 0.1771 255.83)",
+          "oklch(26% 0.1771 255.83)",
+          "oklch(38% 0.1771 255.83)",
+          "oklch(49% 0.1771 255.83)",
+          "oklch(61% 0.1771 255.83)",
+          "oklch(72% 0.1771 255.83)",
+          "oklch(84% 0.1771 255.83)",
+          "oklch(95% 0.1771 255.83)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "cool-paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f5f5f7",
+        "tonalRamp": [
+          "oklch(15% 0.0027 286.35)",
+          "oklch(26% 0.0027 286.35)",
+          "oklch(38% 0.0027 286.35)",
+          "oklch(49% 0.0027 286.35)",
+          "oklch(61% 0.0027 286.35)",
+          "oklch(72% 0.0027 286.35)",
+          "oklch(84% 0.0027 286.35)",
+          "oklch(95% 0.0027 286.35)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "oklch(15% 0.0038 286.10)",
+          "oklch(26% 0.0038 286.10)",
+          "oklch(38% 0.0038 286.10)",
+          "oklch(49% 0.0038 286.10)",
+          "oklch(61% 0.0038 286.10)",
+          "oklch(72% 0.0038 286.10)",
+          "oklch(84% 0.0038 286.10)",
+          "oklch(95% 0.0038 286.10)"
+        ]
+      },
+      "secondary-ink": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#65656c",
+        "tonalRamp": [
+          "oklch(15% 0.0109 286.00)",
+          "oklch(26% 0.0109 286.00)",
+          "oklch(38% 0.0109 286.00)",
+          "oklch(49% 0.0109 286.00)",
+          "oklch(61% 0.0109 286.00)",
+          "oklch(72% 0.0109 286.00)",
+          "oklch(84% 0.0109 286.00)",
+          "oklch(95% 0.0109 286.00)"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "canonical": "#d9d9de",
+        "tonalRamp": [
+          "oklch(15% 0.0068 286.26)",
+          "oklch(26% 0.0068 286.26)",
+          "oklch(38% 0.0068 286.26)",
+          "oklch(49% 0.0068 286.26)",
+          "oklch(61% 0.0068 286.26)",
+          "oklch(72% 0.0068 286.26)",
+          "oklch(84% 0.0068 286.26)",
+          "oklch(95% 0.0068 286.26)"
+        ]
+      },
+      "navigation-glass": {
+        "role": "neutral",
+        "displayName": "Navigation Glass",
+        "canonical": "rgba(245,245,247,.88)",
+        "tonalRamp": [
+          "oklch(15% 0.0027 286.35)",
+          "oklch(26% 0.0027 286.35)",
+          "oklch(38% 0.0027 286.35)",
+          "oklch(49% 0.0027 286.35)",
+          "oklch(61% 0.0027 286.35)",
+          "oklch(72% 0.0027 286.35)",
+          "oklch(84% 0.0027 286.35)",
+          "oklch(95% 0.0027 286.35)"
+        ]
+      },
+      "lavender": {
+        "role": "secondary",
+        "displayName": "Lavender",
+        "canonical": "#eeecf6",
+        "tonalRamp": [
+          "oklch(15% 0.0135 295.32)",
+          "oklch(26% 0.0135 295.32)",
+          "oklch(38% 0.0135 295.32)",
+          "oklch(49% 0.0135 295.32)",
+          "oklch(61% 0.0135 295.32)",
+          "oklch(72% 0.0135 295.32)",
+          "oklch(84% 0.0135 295.32)",
+          "oklch(95% 0.0135 295.32)"
+        ]
+      },
+      "lavender-ink": {
+        "role": "secondary",
+        "displayName": "Lavender Ink",
+        "canonical": "#332c48",
+        "tonalRamp": [
+          "oklch(15% 0.0499 294.85)",
+          "oklch(26% 0.0499 294.85)",
+          "oklch(38% 0.0499 294.85)",
+          "oklch(49% 0.0499 294.85)",
+          "oklch(61% 0.0499 294.85)",
+          "oklch(72% 0.0499 294.85)",
+          "oklch(84% 0.0499 294.85)",
+          "oklch(95% 0.0499 294.85)"
+        ]
+      },
+      "lavender-muted": {
+        "role": "secondary",
+        "displayName": "Lavender Muted",
+        "canonical": "#625a74",
+        "tonalRamp": [
+          "oklch(15% 0.0422 298.91)",
+          "oklch(26% 0.0422 298.91)",
+          "oklch(38% 0.0422 298.91)",
+          "oklch(49% 0.0422 298.91)",
+          "oklch(61% 0.0422 298.91)",
+          "oklch(72% 0.0422 298.91)",
+          "oklch(84% 0.0422 298.91)",
+          "oklch(95% 0.0422 298.91)"
+        ]
+      },
+      "dark-action-blue": {
+        "role": "primary",
+        "displayName": "Dark Action Blue",
+        "canonical": "#2e6ed6",
+        "tonalRamp": [
+          "oklch(15% 0.1730 259.79)",
+          "oklch(26% 0.1730 259.79)",
+          "oklch(38% 0.1730 259.79)",
+          "oklch(49% 0.1730 259.79)",
+          "oklch(61% 0.1730 259.79)",
+          "oklch(72% 0.1730 259.79)",
+          "oklch(84% 0.1730 259.79)",
+          "oklch(95% 0.1730 259.79)"
+        ]
+      },
+      "scene-blue": {
+        "role": "primary",
+        "displayName": "Scene Blue",
+        "canonical": "#a6c5ff",
+        "tonalRamp": [
+          "oklch(15% 0.0889 262.69)",
+          "oklch(26% 0.0889 262.69)",
+          "oklch(38% 0.0889 262.69)",
+          "oklch(49% 0.0889 262.69)",
+          "oklch(61% 0.0889 262.69)",
+          "oklch(72% 0.0889 262.69)",
+          "oklch(84% 0.0889 262.69)",
+          "oklch(95% 0.0889 262.69)"
+        ]
+      },
+      "violet-link": {
+        "role": "primary",
+        "displayName": "Violet Link",
+        "canonical": "#6643bf",
+        "tonalRamp": [
+          "oklch(15% 0.1843 291.08)",
+          "oklch(26% 0.1843 291.08)",
+          "oklch(38% 0.1843 291.08)",
+          "oklch(49% 0.1843 291.08)",
+          "oklch(61% 0.1843 291.08)",
+          "oklch(72% 0.1843 291.08)",
+          "oklch(84% 0.1843 291.08)",
+          "oklch(95% 0.1843 291.08)"
+        ]
+      },
+      "violet-action": {
+        "role": "primary",
+        "displayName": "Violet Action",
+        "canonical": "#7048c7",
+        "tonalRamp": [
+          "oklch(15% 0.1878 293.17)",
+          "oklch(26% 0.1878 293.17)",
+          "oklch(38% 0.1878 293.17)",
+          "oklch(49% 0.1878 293.17)",
+          "oklch(61% 0.1878 293.17)",
+          "oklch(72% 0.1878 293.17)",
+          "oklch(84% 0.1878 293.17)",
+          "oklch(95% 0.1878 293.17)"
+        ]
+      },
+      "violet-scene": {
+        "role": "primary",
+        "displayName": "Violet Scene",
+        "canonical": "#c1acf7",
+        "tonalRamp": [
+          "oklch(15% 0.1068 296.74)",
+          "oklch(26% 0.1068 296.74)",
+          "oklch(38% 0.1068 296.74)",
+          "oklch(49% 0.1068 296.74)",
+          "oklch(61% 0.1068 296.74)",
+          "oklch(72% 0.1068 296.74)",
+          "oklch(84% 0.1068 296.74)",
+          "oklch(95% 0.1068 296.74)"
+        ]
+      },
+      "dark-violet-link": {
+        "role": "primary",
+        "displayName": "Dark Violet Link",
+        "canonical": "#c7b1ff",
+        "tonalRamp": [
+          "oklch(15% 0.1105 296.81)",
+          "oklch(26% 0.1105 296.81)",
+          "oklch(38% 0.1105 296.81)",
+          "oklch(49% 0.1105 296.81)",
+          "oklch(61% 0.1105 296.81)",
+          "oklch(72% 0.1105 296.81)",
+          "oklch(84% 0.1105 296.81)",
+          "oklch(95% 0.1105 296.81)"
+        ]
+      },
+      "dark-violet-action": {
+        "role": "primary",
+        "displayName": "Dark Violet Action",
+        "canonical": "#7750d1",
+        "tonalRamp": [
+          "oklch(15% 0.1896 292.91)",
+          "oklch(26% 0.1896 292.91)",
+          "oklch(38% 0.1896 292.91)",
+          "oklch(49% 0.1896 292.91)",
+          "oklch(61% 0.1896 292.91)",
+          "oklch(72% 0.1896 292.91)",
+          "oklch(84% 0.1896 292.91)",
+          "oklch(95% 0.1896 292.91)"
+        ]
+      },
+      "teal-link": {
+        "role": "primary",
+        "displayName": "Teal Link",
+        "canonical": "#006e5a",
+        "tonalRamp": [
+          "oklch(15% 0.0911 174.31)",
+          "oklch(26% 0.0911 174.31)",
+          "oklch(38% 0.0911 174.31)",
+          "oklch(49% 0.0911 174.31)",
+          "oklch(61% 0.0911 174.31)",
+          "oklch(72% 0.0911 174.31)",
+          "oklch(84% 0.0911 174.31)",
+          "oklch(95% 0.0911 174.31)"
+        ]
+      },
+      "teal-action": {
+        "role": "primary",
+        "displayName": "Teal Action",
+        "canonical": "#00775e",
+        "tonalRamp": [
+          "oklch(15% 0.0988 171.44)",
+          "oklch(26% 0.0988 171.44)",
+          "oklch(38% 0.0988 171.44)",
+          "oklch(49% 0.0988 171.44)",
+          "oklch(61% 0.0988 171.44)",
+          "oklch(72% 0.0988 171.44)",
+          "oklch(84% 0.0988 171.44)",
+          "oklch(95% 0.0988 171.44)"
+        ]
+      },
+      "teal-scene": {
+        "role": "primary",
+        "displayName": "Teal Scene",
+        "canonical": "#92dbce",
+        "tonalRamp": [
+          "oklch(15% 0.0752 182.01)",
+          "oklch(26% 0.0752 182.01)",
+          "oklch(38% 0.0752 182.01)",
+          "oklch(49% 0.0752 182.01)",
+          "oklch(61% 0.0752 182.01)",
+          "oklch(72% 0.0752 182.01)",
+          "oklch(84% 0.0752 182.01)",
+          "oklch(95% 0.0752 182.01)"
+        ]
+      },
+      "dark-teal-link": {
+        "role": "primary",
+        "displayName": "Dark Teal Link",
+        "canonical": "#8cddcb",
+        "tonalRamp": [
+          "oklch(15% 0.0838 178.47)",
+          "oklch(26% 0.0838 178.47)",
+          "oklch(38% 0.0838 178.47)",
+          "oklch(49% 0.0838 178.47)",
+          "oklch(61% 0.0838 178.47)",
+          "oklch(72% 0.0838 178.47)",
+          "oklch(84% 0.0838 178.47)",
+          "oklch(95% 0.0838 178.47)"
+        ]
+      },
+      "dark-background": {
+        "role": "neutral",
+        "displayName": "Dark Background",
+        "canonical": "#090b10",
+        "tonalRamp": [
+          "oklch(15% 0.0113 267.69)",
+          "oklch(26% 0.0113 267.69)",
+          "oklch(38% 0.0113 267.69)",
+          "oklch(49% 0.0113 267.69)",
+          "oklch(61% 0.0113 267.69)",
+          "oklch(72% 0.0113 267.69)",
+          "oklch(84% 0.0113 267.69)",
+          "oklch(95% 0.0113 267.69)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Surface",
+        "canonical": "#11151c",
+        "tonalRamp": [
+          "oklch(15% 0.0155 261.57)",
+          "oklch(26% 0.0155 261.57)",
+          "oklch(38% 0.0155 261.57)",
+          "oklch(49% 0.0155 261.57)",
+          "oklch(61% 0.0155 261.57)",
+          "oklch(72% 0.0155 261.57)",
+          "oklch(84% 0.0155 261.57)",
+          "oklch(95% 0.0155 261.57)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark Ink",
+        "canonical": "#f1f3f7",
+        "tonalRamp": [
+          "oklch(15% 0.0058 264.53)",
+          "oklch(26% 0.0058 264.53)",
+          "oklch(38% 0.0058 264.53)",
+          "oklch(49% 0.0058 264.53)",
+          "oklch(61% 0.0058 264.53)",
+          "oklch(72% 0.0058 264.53)",
+          "oklch(84% 0.0058 264.53)",
+          "oklch(95% 0.0058 264.53)"
+        ]
+      },
+      "dark-secondary-ink": {
+        "role": "neutral",
+        "displayName": "Dark Secondary Ink",
+        "canonical": "#9da5b5",
+        "tonalRamp": [
+          "oklch(15% 0.0249 264.41)",
+          "oklch(26% 0.0249 264.41)",
+          "oklch(38% 0.0249 264.41)",
+          "oklch(49% 0.0249 264.41)",
+          "oklch(61% 0.0249 264.41)",
+          "oklch(72% 0.0249 264.41)",
+          "oklch(84% 0.0249 264.41)",
+          "oklch(95% 0.0249 264.41)"
+        ]
+      },
+      "dark-divider": {
+        "role": "neutral",
+        "displayName": "Dark Divider",
+        "canonical": "#2b313c",
+        "tonalRamp": [
+          "oklch(15% 0.0215 262.54)",
+          "oklch(26% 0.0215 262.54)",
+          "oklch(38% 0.0215 262.54)",
+          "oklch(49% 0.0215 262.54)",
+          "oklch(61% 0.0215 262.54)",
+          "oklch(72% 0.0215 262.54)",
+          "oklch(84% 0.0215 262.54)",
+          "oklch(95% 0.0215 262.54)"
+        ]
+      },
+      "dark-link-blue": {
+        "role": "primary",
+        "displayName": "Dark Link Blue",
+        "canonical": "#a6c5ff",
+        "tonalRamp": [
+          "oklch(15% 0.0889 262.69)",
+          "oklch(26% 0.0889 262.69)",
+          "oklch(38% 0.0889 262.69)",
+          "oklch(49% 0.0889 262.69)",
+          "oklch(61% 0.0889 262.69)",
+          "oklch(72% 0.0889 262.69)",
+          "oklch(84% 0.0889 262.69)",
+          "oklch(95% 0.0889 262.69)"
+        ]
+      },
+      "dark-navigation-glass": {
+        "role": "neutral",
+        "displayName": "Dark Navigation Glass",
+        "canonical": "rgba(9,11,16,.88)",
+        "tonalRamp": [
+          "oklch(15% 0.0113 267.69)",
+          "oklch(26% 0.0113 267.69)",
+          "oklch(38% 0.0113 267.69)",
+          "oklch(49% 0.0113 267.69)",
+          "oklch(61% 0.0113 267.69)",
+          "oklch(72% 0.0113 267.69)",
+          "oklch(84% 0.0113 267.69)",
+          "oklch(95% 0.0113 267.69)"
+        ]
+      },
+      "dark-lavender": {
+        "role": "secondary",
+        "displayName": "Dark Lavender",
+        "canonical": "#141a27",
+        "tonalRamp": [
+          "oklch(15% 0.0272 265.11)",
+          "oklch(26% 0.0272 265.11)",
+          "oklch(38% 0.0272 265.11)",
+          "oklch(49% 0.0272 265.11)",
+          "oklch(61% 0.0272 265.11)",
+          "oklch(72% 0.0272 265.11)",
+          "oklch(84% 0.0272 265.11)",
+          "oklch(95% 0.0272 265.11)"
+        ]
+      },
+      "dark-lavender-ink": {
+        "role": "secondary",
+        "displayName": "Dark Lavender Ink",
+        "canonical": "#eef1fa",
+        "tonalRamp": [
+          "oklch(15% 0.0125 271.29)",
+          "oklch(26% 0.0125 271.29)",
+          "oklch(38% 0.0125 271.29)",
+          "oklch(49% 0.0125 271.29)",
+          "oklch(61% 0.0125 271.29)",
+          "oklch(72% 0.0125 271.29)",
+          "oklch(84% 0.0125 271.29)",
+          "oklch(95% 0.0125 271.29)"
+        ]
+      },
+      "dark-lavender-muted": {
+        "role": "secondary",
+        "displayName": "Dark Lavender Muted",
+        "canonical": "#aab4ce",
+        "tonalRamp": [
+          "oklch(15% 0.0388 268.79)",
+          "oklch(26% 0.0388 268.79)",
+          "oklch(38% 0.0388 268.79)",
+          "oklch(49% 0.0388 268.79)",
+          "oklch(61% 0.0388 268.79)",
+          "oklch(72% 0.0388 268.79)",
+          "oklch(84% 0.0388 268.79)",
+          "oklch(95% 0.0388 268.79)"
+        ]
+      },
+      "glass-chrome": {
+        "role": "neutral",
+        "displayName": "Glass Chrome"
+      },
+      "glass-panel": {
+        "role": "neutral",
+        "displayName": "Glass Panel"
+      },
+      "glass-control": {
+        "role": "neutral",
+        "displayName": "Glass Control"
+      },
+      "glass-edge": {
+        "role": "neutral",
+        "displayName": "Glass Edge"
+      },
+      "glass-outline": {
+        "role": "neutral",
+        "displayName": "Glass Outline"
+      },
+      "glass-highlight": {
+        "role": "neutral",
+        "displayName": "Glass Highlight"
+      },
+      "glass-label": {
+        "role": "neutral",
+        "displayName": "Glass Label"
+      },
+      "ambient": {
+        "role": "neutral",
+        "displayName": "Ambient"
+      },
+      "dark-glass-chrome": {
+        "role": "neutral",
+        "displayName": "Dark Glass Chrome"
+      },
+      "dark-glass-panel": {
+        "role": "neutral",
+        "displayName": "Dark Glass Panel"
+      },
+      "dark-glass-control": {
+        "role": "neutral",
+        "displayName": "Dark Glass Control"
+      },
+      "dark-glass-edge": {
+        "role": "neutral",
+        "displayName": "Dark Glass Edge"
+      },
+      "dark-glass-outline": {
+        "role": "neutral",
+        "displayName": "Dark Glass Outline"
+      },
+      "dark-glass-highlight": {
+        "role": "neutral",
+        "displayName": "Dark Glass Highlight"
+      },
+      "dark-glass-label": {
+        "role": "neutral",
+        "displayName": "Dark Glass Label"
+      },
+      "dark-ambient": {
+        "role": "neutral",
+        "displayName": "Dark Ambient"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Personal introduction name."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "App card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Portfolio descriptions and evidence."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Supporting metadata, dates, and controls."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-shadow",
+        "value": "0 16px 40px -24px rgba(35,45,70,.28)",
+        "purpose": "Dense reading panels."
+      },
+      {
+        "name": "glass-small-shadow",
+        "value": "0 6px 20px -12px rgba(35,45,70,.24)",
+        "purpose": "Compact glass controls."
+      },
+      {
+        "name": "dark-glass-shadow",
+        "value": "0 20px 44px -24px rgba(0,0,0,.65)",
+        "purpose": "Dense reading panels."
+      },
+      {
+        "name": "dark-glass-small-shadow",
+        "value": "0 8px 24px -12px rgba(0,0,0,.65)",
+        "purpose": "Compact glass controls."
+      },
+      {
+        "name": "chrome-shadow",
+        "value": "inset 0 1px var(--glass-highlight),0 8px 28px -22px rgba(0,0,0,.3)",
+        "purpose": "Header edge and structural shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.23,1,.32,1)",
+        "purpose": "Shared ease-out for reveals, header, rolling labels, hover feedback, and disclosures."
+      },
+      {
+        "name": "button-feedback",
+        "value": "180ms",
+        "purpose": "Button hover transform; press uses 80ms ease-out."
+      },
+      {
+        "name": "card-lift",
+        "value": "250ms",
+        "purpose": "Fine-pointer card lift."
+      },
+      {
+        "name": "finite-spring",
+        "value": "critically damped; avatar frequencies 10 (pose), 7 (scale)",
+        "purpose": "Input-driven, velocity-preserving springs stop when settled. Reduced motion snaps targets."
+      },
+      {
+        "name": "word-reveal",
+        "value": "800ms; 50ms stagger",
+        "purpose": "One-time masked heading words via WAAPI; content visible by default."
+      },
+      {
+        "name": "group-reveal",
+        "value": "700ms; 70ms card/skill stagger",
+        "purpose": "One-time grouped content entrances via WAAPI."
+      },
+      {
+        "name": "hero-entrance",
+        "value": "800ms; 70ms stagger",
+        "purpose": "Finite hero-copy entrance."
+      },
+      {
+        "name": "navigation-entrance",
+        "value": "700ms; 50ms stagger",
+        "purpose": "Finite section-link entrance."
+      },
+      {
+        "name": "navigation-feedback",
+        "value": "250ms",
+        "purpose": "Fine-pointer rolling labels and header retreat/return transform; upward scroll, focus, and open menu restore the header."
+      },
+      {
+        "name": "artwork-hover",
+        "value": "500ms; scale(1.045)",
+        "purpose": "Fine-pointer project artwork zoom."
+      },
+      {
+        "name": "arrow-hover",
+        "value": "180ms; translate3d(3px,-3px,0)",
+        "purpose": "Fine-pointer button and text-link arrow feedback."
+      },
+      {
+        "name": "theme-surfaces",
+        "value": "250ms ease",
+        "purpose": "Background and text-color changes on theme surfaces."
+      },
+      {
+        "name": "avatar-scroll-flight",
+        "value": "native scroll; min-width 1025px; turn up to .55rad",
+        "purpose": "Reversible hero-to-About translation, scale, and model turn. About portrait remains for smaller screens, reduced motion, and WebGL failure."
+      },
+      {
+        "name": "scroll-progress",
+        "value": "1px career rail; 2px reading line; direct scale transforms",
+        "purpose": "Input-coalesced requestAnimationFrame updates, without a continuous scroll loop. Reduced motion fills the career rail."
+      },
+      {
+        "name": "butterfly-cursor",
+        "value": "critically damped spring; 340ms alternating wing flutter while settling",
+        "purpose": "On fine mouse pointers, an accent-colored butterfly follows through a settling spring while a small hotspot stays precisely at the pointer position. Wings flutter only during settling, change to the theme text color over links and controls, and fold while pressed. Native cursors remain on touch devices, with reduced motion or forced colors, and over inputs, editable text, and selects. The butterfly remains visible over both 3D canvases, including during captured-pointer dragging. Keyboard input, blur, pointer leave, cancellation, and hidden tabs hide the butterfly and clear its pressed state. Animation frames stop at rest; final page exit cancels pending frames and removes listeners and the cursor."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "immediate anchors; no spatial or hover choreography; cancel active WAAPI",
+        "purpose": "Visible defaults survive unavailable enhancements. Preference changes cancel active reveals; final page exit cancels animations and pending frames and disconnects motion observers/listeners."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1150px"
+      },
+      {
+        "name": "avatar-flight",
+        "value": "1025px (minimum)"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ],
+    "materials": {
+      "chrome": {
+        "filter": "blur(24px) saturate(160%)",
+        "mobileFilter": "blur(18px) saturate(150%)",
+        "mobileBreakpoint": "760px"
+      },
+      "panel": {
+        "filter": "blur(20px) saturate(140%)",
+        "purpose": "Project cards and contact invitation."
+      },
+      "control": {
+        "filter": "blur(16px) saturate(150%)",
+        "purpose": "Segmented controls and scroll cue."
+      },
+      "nestedHeaderControls": "Tinted fill and inset highlight only; no additional backdrop filter.",
+      "ambient": "Stationary radial washes behind work and contact; scene accent at 35% light / 10% dark.",
+      "fallbacks": "Unsupported backdrop-filter uses opaque surface backgrounds. Reduced transparency or increased contrast uses opaque surfaces, removes filters/shadows and ambient washes; increased contrast strengthens labels/borders and uses page canvas for the header."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "description": "Accent action with finite hover and press feedback.",
+      "html": "<button class=\"ds-primary\">Explore my work ↗</button>",
+      "css": ".ds-primary{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--button,#0071e3);color:#fff;border:0;border-radius:99px;padding:.85rem 1.4rem;min-height:46px;font-size:.9rem;font-weight:500;cursor:pointer;transition:transform 180ms cubic-bezier(.23,1,.32,1),background 160ms ease}.ds-primary:hover{background:color-mix(in srgb,var(--button,#0071e3) 85%,#000)}.ds-primary:focus-visible{outline:3px solid var(--focus,#0066cc);outline-offset:5px;}.ds-primary:active{transform:scale(.97);transition:transform 80ms ease-out}@media(hover:hover) and (pointer:fine){.ds-primary:hover{transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-primary:hover,.ds-primary:active{transition:none;transform:none}}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Theme Control",
+      "kind": "button",
+      "description": "Tinted appearance control within header chrome; no nested backdrop filter.",
+      "html": "<button class=\"ds-theme\" aria-pressed=\"false\">Dark mode</button>",
+      "css": ".ds-theme{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--glass-control,rgba(255,255,255,.76));box-shadow:inset 0 1px var(--glass-highlight,rgba(255,255,255,.8));color:var(--text,#1d1d1f);border:1px solid var(--glass-outline,rgba(70,80,105,.16));border-radius:99px;padding:.5rem .8rem;font-size:.75rem;min-height:40px;cursor:pointer}.ds-theme:hover{color:var(--blue,#0066cc)}.ds-theme:focus-visible{outline:3px solid var(--focus,#0066cc);outline-offset:5px;}.ds-theme:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){.ds-theme:active{transform:none}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ds-theme{background:var(--surface,#fff)}}@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.ds-theme{background:var(--surface,#fff);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line,#d9d9de);--glass-label:var(--secondary,#65656c)}}",
+      "refersTo": "button-ghost"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Glass navigation with compact monogram and readable section links.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#home\">MK<span>.</span></a><div class=\"ds-links\"><a href=\"#about\">About</a><a href=\"#work\">Work</a><a href=\"#experience\">Career</a><a href=\"#contact\">Contact</a></div></nav>",
+      "css": ".ds-nav{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:82px;padding:0 1.5rem;background:var(--glass-chrome,rgba(250,250,252,.8));color:var(--text,#1d1d1f);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--glass-outline,rgba(70,80,105,.16));box-shadow:inset 0 1px var(--glass-highlight,rgba(255,255,255,.8)),0 8px 28px -22px rgba(0,0,0,.3)}.ds-nav a{color:inherit;text-decoration:none}.ds-brand{font-size:1.3rem;font-weight:750;letter-spacing:-.04em}.ds-brand span,.ds-links a:hover{color:var(--blue,#0066cc)}.ds-links{display:flex;gap:1.3rem;font-size:.78rem;font-weight:550}.ds-nav a:focus-visible{outline:3px solid var(--focus,#0066cc);outline-offset:5px;}@media(max-width:760px){.ds-nav{min-height:68px;flex-wrap:wrap}.ds-links{flex-wrap:wrap}.ds-links a{padding:.7rem 0}}@media(max-width:760px){.ds-nav{backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ds-nav{background:var(--surface,#fff)}}@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.ds-nav{background:var(--surface,#fff);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line,#d9d9de);--glass-label:var(--secondary,#65656c)}}@media(prefers-contrast:more){.ds-nav{background:var(--bg,#f5f5f7)}}",
+      "refersTo": "navigation"
+    },
+    {
+      "name": "Technology Tag",
+      "kind": "chip",
+      "description": "Noninteractive technology metadata without an enclosing capsule.",
+      "html": "<span class=\"ds-tag\">React Native</span>",
+      "css": ".ds-tag{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;display:inline-block;font-size:.75rem;color:var(--secondary,#65656c)}",
+      "refersTo": "technology-tag"
+    },
+    {
+      "name": "App Card",
+      "kind": "card",
+      "description": "Dense readable glass panel with theme-specific tint, top edge, and ambient shadow; original artwork retains its own backing.",
+      "html": "<article class=\"ds-card\"><h3>Habibti</h3><p class=\"ds-meta\">Client application · 2026–Present</p><p>From a blank canvas to a live mobile app. Profile discovery, matching, and cloud-powered verification.</p><div class=\"ds-tags\">React Native · TypeScript · AWS</div><a href=\"#work\">Discuss the project ↗</a></article>",
+      "css": ".ds-card{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;padding:1.65rem 1.5rem 1.4rem;border:1px solid var(--glass-outline,rgba(70,80,105,.16));border-top-color:var(--glass-edge,rgba(255,255,255,.88));border-radius:16px;background:var(--glass-panel,rgba(255,255,255,.8));backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:inset 0 1px var(--glass-highlight,rgba(255,255,255,.8)),var(--glass-shadow,0 16px 40px -24px rgba(35,45,70,.28));color:var(--text,#1d1d1f)}.ds-card h3{font-size:1.7rem;line-height:1.1;letter-spacing:-.035em;font-weight:650;margin:0}.ds-card p{font-size:.86rem;line-height:1.75;color:var(--glass-label,#424958);margin:1rem 0}.ds-card .ds-meta{font-size:.75rem;line-height:1.5;margin:.5rem 0 .8rem}.ds-tags{font-size:.75rem;color:var(--glass-label,#424958);margin-top:1.2rem}.ds-card a{display:inline-block;font-size:.79rem;color:var(--blue,#0066cc);margin-top:1.2rem;text-decoration:none}.ds-card a:hover{text-decoration:underline}.ds-card a:focus-visible{outline:3px solid var(--focus,#0066cc);outline-offset:5px;}@media(hover:hover) and (pointer:fine){.ds-card{transition:transform 250ms cubic-bezier(.23,1,.32,1)}.ds-card:hover{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.ds-card,.ds-card:hover{transform:none;transition:none}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ds-card{background:var(--surface,#fff)}}@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.ds-card{background:var(--surface,#fff);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line,#d9d9de);--glass-label:var(--secondary,#65656c)}}",
+      "refersTo": "work-card"
+    },
+    {
+      "name": "Scene View Control",
+      "kind": "custom",
+      "refersTo": "scene-segment",
+      "description": "Device and Layers selection; this preview represents the Layers state. The scene toolbar also offers Reset view. Gesture guidance stays in the canvas accessible name without a visible hint row.",
+      "html": "<div class=\"ds-segments\" role=\"group\" aria-label=\"3D view\"><button aria-pressed=\"false\">Device</button><button aria-pressed=\"true\">Layers</button></div>",
+      "css": ".ds-segments{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;display:inline-flex;gap:.2rem;padding:.25rem;border:1px solid var(--glass-outline,rgba(70,80,105,.16));border-top-color:var(--glass-edge,rgba(255,255,255,.88));border-radius:99px;background:var(--glass-control,rgba(255,255,255,.76));backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px var(--glass-highlight,rgba(255,255,255,.8)),var(--glass-small-shadow,0 6px 20px -12px rgba(35,45,70,.24))}.ds-segments button{font:inherit;font-size:.75rem;min-height:38px;padding:.5rem .9rem;border:0;border-radius:99px;background:transparent;color:var(--glass-label,#424958);cursor:pointer}.ds-segments button[aria-pressed=\"true\"]{background:var(--text,#1d1d1f);color:var(--bg,#f5f5f7)}.ds-segments button:hover{filter:brightness(.95)}.ds-segments button:focus-visible{outline:3px solid var(--focus,#0066cc);outline-offset:3px}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ds-segments{background:var(--surface,#fff)}}@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.ds-segments{background:var(--surface,#fff);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line,#d9d9de);--glass-label:var(--secondary,#65656c)}}"
+    },
+    {
+      "name": "Accent Select",
+      "kind": "input",
+      "refersTo": "appearance-select",
+      "description": "Native appearance control, remembered independently of light or dark theme.",
+      "html": "<label class=\"ds-appearance\">Accent <select aria-label=\"Accent\"><option>Blue</option><option>Violet</option><option>Teal</option></select></label>",
+      "css": ".ds-appearance{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--secondary,#65656c)}.ds-appearance select{font:inherit;color:var(--text,#1d1d1f);background:transparent;border:0;border-bottom:1px solid var(--glass-outline,rgba(70,80,105,.16));border-radius:0;padding:.45rem .35rem;min-height:40px;cursor:pointer}.ds-appearance select:hover{border-color:var(--blue,#0066cc)}.ds-appearance select:focus-visible{outline:3px solid var(--focus,#0066cc);outline-offset:3px}.ds-appearance option{background:var(--surface,#fff);color:var(--text,#1d1d1f)}"
+    },
+    {
+      "name": "Project Selector",
+      "kind": "custom",
+      "description": "Quiet project categories with an accent underline beneath the selected app.",
+      "html": "<div class=\"ds-projects\" role=\"group\" aria-label=\"Explore a project in 3D\"><button aria-pressed=\"true\">Habibti<span>Mobile</span></button><button aria-pressed=\"false\">NeuroScan<span>Intelligence</span></button><button aria-pressed=\"false\">CropSense<span>Agriculture</span></button></div>",
+      "css": ".ds-projects{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;display:flex;gap:1.5rem;justify-content:space-between}.ds-projects button{position:relative;font:inherit;background:none;border:0;padding:.5rem 0 .7rem;color:var(--secondary,#65656c);text-align:left;font-size:.9rem;cursor:pointer}.ds-projects span{display:block;font-size:.75rem;margin-top:.15rem}.ds-projects button[aria-pressed=\"true\"]{color:var(--text,#1d1d1f)}.ds-projects button[aria-pressed=\"true\"]:after{content:\"\";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue,#0066cc)}.ds-projects button:hover{color:var(--text,#1d1d1f)}.ds-projects button:focus-visible{outline:3px solid var(--focus,#0066cc);outline-offset:5px;}"
+    },
+    {
+      "name": "Contact Invitation",
+      "kind": "card",
+      "refersTo": "contact-invitation",
+      "description": "Dense glass invitation over the stationary contact accent wash.",
+      "html": "<aside class=\"ds-invitation\"><h3>Let’s build something.</h3><p>Available for mobile applications and client work.</p><a href=\"#contact\">Get in touch ↗</a></aside>",
+      "css": ".ds-invitation{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;padding:1.65rem 1.5rem 1.4rem;border:1px solid var(--glass-outline,rgba(70,80,105,.16));border-top-color:var(--glass-edge,rgba(255,255,255,.88));border-radius:16px;background:var(--glass-panel,rgba(255,255,255,.8));backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:inset 0 1px var(--glass-highlight,rgba(255,255,255,.8)),var(--glass-shadow,0 16px 40px -24px rgba(35,45,70,.28));color:var(--text,#1d1d1f)}.ds-invitation h3{font-size:1.7rem;line-height:1.1;letter-spacing:-.035em;font-weight:650;margin:0}.ds-invitation p{font-size:.86rem;line-height:1.75;color:var(--glass-label,#424958);margin:1rem 0}.ds-invitation .ds-meta{font-size:.75rem;line-height:1.5;margin:.5rem 0 .8rem}.ds-tags{font-size:.75rem;color:var(--glass-label,#424958);margin-top:1.2rem}.ds-invitation a{display:inline-block;font-size:.79rem;color:var(--blue,#0066cc);margin-top:1.2rem;text-decoration:none}.ds-invitation a:hover{text-decoration:underline}.ds-invitation a:focus-visible{outline:3px solid var(--focus,#0066cc);outline-offset:5px;}@media(hover:hover) and (pointer:fine){.ds-invitation{transition:transform 250ms cubic-bezier(.23,1,.32,1)}.ds-invitation:hover{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.ds-invitation,.ds-invitation:hover{transform:none;transition:none}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ds-invitation{background:var(--surface,#fff)}}@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.ds-invitation{background:var(--surface,#fff);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-color:var(--line,#d9d9de);--glass-label:var(--secondary,#65656c)}}.ds-invitation{padding:2.25rem;border-radius:20px}@media(max-width:760px){.ds-invitation{padding:1.5rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Apple-inspired restraint",
+    "overview": "Apple-inspired restraint gives a personal, portrait-led portfolio its calm canvas. System typography, generous space, cool neutrals, and a single chosen accent frame an original procedural avatar. The avatar makes the introduction personal; real photography and original app icons anchor the evidence below.\n\nLight and dark appearances share the same hierarchy, with blue, violet, and teal choices available in either theme. Translucent chrome, denser reading panels, and compact glass controls preserve context. Stationary accent washes behind work and contact reveal material depth alongside the avatar and secondary software architecture study. Input-driven motion settles to rest and respects accessibility preferences.",
+    "keyCharacteristics": [
+      "System typography with tightly tracked, balanced headings.",
+      "A portrait-inspired avatar paired with real photography and original app icons.",
+      "Switchable themes and accents with locally remembered choices.",
+      "Finite, interruptible motion with static and accessible fallbacks."
+    ],
+    "rules": [
+      {
+        "name": "The Readable Depth Rule",
+        "body": "Use spatial depth to support identity and explain structure while keeping portfolio evidence on stable reading surfaces.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Content Independence Rule",
+        "body": "Keep all portfolio evidence and project anchors usable independently of scene initialization.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** use the system font stack, clear scale, and spacious layout to establish hierarchy.",
+      "**Do** preserve theme and accent choices and reduced-motion, reduced-transparency, and increased-contrast behavior.",
+      "**Do** keep visible keyboard focus, arrow-key rotation, and immediate press feedback.",
+      "**Do** identify the software screens as illustrative and retain real portrait and app identity assets."
+    ],
+    "donts": [
+      "**Don't** present invented imagery as application screenshots.",
+      "**Don't** make portfolio content or project links depend on WebGL.",
+      "**Don't** repeat the finite scene entrance on scroll or add indefinite idle movement.",
+      "**Don't** introduce hover-only interaction on touch devices."
+    ]
+  }
+}

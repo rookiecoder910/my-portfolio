@@ -1,0 +1,9 @@
+.git
+.github
+.impeccable
+checks
+*.md
+.gitignore
+heaven.jpeg
+my_res117.pdf
+__pycache__

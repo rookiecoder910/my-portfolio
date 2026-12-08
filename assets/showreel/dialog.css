@@ -1,0 +1,10 @@
+/* Showreel-only styles; existing page components stay untouched. */
+#showreelDialog{color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:1.25rem;width:min(1080px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);margin:auto;overflow:auto;box-shadow:0 24px 90px #0008}
+#showreelDialog::backdrop{background:rgba(0,0,0,.74)}
+#showreelDialog .showreel-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+#showreelDialog h2{font-size:1.1rem;letter-spacing:normal;line-height:1.4}
+#showreelDialog .showreel-close{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.45rem 1rem;min-height:44px;min-width:72px}
+#showreelDialog video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 12rem);object-fit:contain;background:#090b10;border-radius:10px}
+#showreelDialog .showreel-caption{font-size:.8rem;color:var(--secondary);margin-top:.75rem}
+@media(max-width:760px){#showreelDialog{padding:1rem;border-radius:14px}#showreelDialog h2{font-size:1rem}}
+@media(forced-colors:active){#showreelDialog{border:2px solid CanvasText}#showreelDialog::backdrop{background:Canvas}}
