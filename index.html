@@ -153,6 +153,23 @@ footer{padding:30px 0 48px!important;border-top:1px solid rgba(255,255,255,.1)}
 .splash-tag{animation:sUp .6s 1.9s ease both}
 @media (prefers-reduced-motion:reduce){.splash{display:none !important}}
 @media (max-width:760px){.tl-line{display:none}.tl-row{gap:8px !important}.tl-row>div{flex-basis:100% !important;text-align:left !important}}
+
+/* Responsive pass */
+.splash{position:fixed!important;inset:0!important;height:auto!important}
+.splash-name{font-size:clamp(24px,8vw,68px)!important}
+.splash-flip{font-size:clamp(20px,7vw,54px)!important}
+.splash-tag{font-size:clamp(10px,3vw,14px)!important;letter-spacing:.5em!important;gap:10px!important}
+img,svg,canvas{max-width:100%}
+#work>div{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))!important}
+.tech-categories{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+@media (min-width:1025px){#home,[data-sec="what"]{min-height:100vh!important}#about{min-height:80vh!important}}
+@media (min-width:1700px){.tech-categories,#work>div,#work>h3{max-width:1600px}}
+@media (max-width:1024px){#about{justify-content:flex-start!important;min-height:0!important}#about>div{flex:1 1 auto!important;margin-right:0!important;max-width:640px}[data-sec="what"]{min-height:0!important;padding:40px 0!important;gap:28px!important}[data-sec="what"]>h2{flex:1 1 100%!important;margin:0!important}.wbs{flex:1 1 100%!important;max-width:600px;margin-right:0!important}}
+@media (max-width:900px){.tl-line{display:none!important}.tl-row{gap:8px!important}.tl-row>div{flex-basis:100%!important;text-align:left!important}#career{padding:60px 0!important;margin-bottom:80px!important}#career>h2{margin:20px 0 50px!important}}
+@media (max-width:600px){.nav{flex-wrap:wrap;gap:6px 12px!important;padding:14px 0!important}.nav a{font-size:12px!important}.nav>a:first-child{font-size:15px!important}#career>h2{font-size:36px!important;line-height:40px!important}.tl-row h3{font-size:30px!important;line-height:32px!important}.tl-row h4{font-size:19px!important}#work>p,#stack>h2{font-size:2rem!important}#work{padding:3rem 1rem!important}.tech-categories{padding:0 1rem}.tech-category{padding:1.5rem}#contact{margin:60px auto!important;padding-bottom:50px!important}#contact form{padding:22px!important;border-radius:18px!important}#contact a{font-size:16px!important;overflow-wrap:anywhere}#contact h4+div a{font-size:17px!important}.wb{padding:22px!important}.wb h3{font-size:28px!important}#about p{font-size:16px!important}}
+@media (max-width:380px){#home>div:nth-of-type(3) h2{font-size:28px!important;margin-left:0!important}#home>div:nth-of-type(3) h2+h2{font-size:31px!important;margin-left:0!important}#home h1{font-size:26px!important}.tech-grid{gap:.75rem}.tech-item{padding:.75rem .5rem}}
+@media (min-width:1025px){#home{min-height:calc(100vh - 110px)!important}}
+@media (min-width:3000px){.nav,#home,#about,[data-sec="what"],#contact,footer{max-width:2880px!important}.nav a{font-size:22px!important}.nav>a:first-child{font-size:24px!important}#home h1{font-size:90px!important;line-height:84px!important}#home>div:nth-of-type(1) h2,#home h3{font-size:50px!important}#home>div:nth-of-type(3) h2{font-size:96px!important}#home>div:nth-of-type(3) h2+h2{font-size:110px!important}#about>div{flex-basis:780px!important}#about h3{font-size:48px!important}#about p{font-size:30px!important}.wbs{flex-basis:640px!important;height:680px!important}.wb h3{font-size:48px!important}.wb p,.wb h4{font-size:19px!important;line-height:26px!important}}
 </style>
 <style>html{scroll-behavior:smooth;background:#0b080c}</style>
 </head>
@@ -497,9 +514,10 @@ footer{padding:30px 0 48px!important;border-top:1px solid rgba(255,255,255,.1)}
 <p style="margin: 0; font-size: 14px; color: #aaa3b0">© 2026 All rights reserved.</p>
 </footer>
 </div>
-<script src="avatar.bundle.js"></script>
+<script src="avatar.bundle.js?v=3"></script>
 <script>
 (function () {
+  if (/[?&]nosplash/.test(location.search)) { var sp = document.querySelector('.splash'); if (sp) sp.remove(); }
   var canvas = document.getElementById('avatarCanvas');
   if (window.MKAvatar && canvas) {
     var root = canvas.closest('[data-journey]').parentElement;
