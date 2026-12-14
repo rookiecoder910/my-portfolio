@@ -12,6 +12,7 @@
 body{margin:0;background:#0b080c}
 a{color:#eae5ec;text-decoration:none}a:hover{color:#c2a4ff}
 .nav a{font-size:13px;font-weight:500;letter-spacing:2px;padding:14px 4px}
+.nav-toggle{display:none}
 .card{transition:border-color .3s,transform .3s}
 .card:hover{border-color:var(--acc);transform:translateY(-4px)}
 .field{width:100%;box-sizing:border-box;background:#171418;border:1px solid #282629;border-radius:12px;color:#fff;font:400 15px Geist,sans-serif;padding:14px 16px;min-height:48px}
@@ -166,8 +167,167 @@ img,svg,canvas{max-width:100%}
 @media (min-width:1700px){.tech-categories,#work>div,#work>h3{max-width:1600px}}
 @media (max-width:1024px){#about{justify-content:flex-start!important;min-height:0!important}#about>div{flex:1 1 auto!important;margin-right:0!important;max-width:640px}[data-sec="what"]{min-height:0!important;padding:40px 0!important;gap:28px!important}[data-sec="what"]>h2{flex:1 1 100%!important;margin:0!important}.wbs{flex:1 1 100%!important;max-width:600px;margin-right:0!important}}
 @media (max-width:900px){.tl-line{display:none!important}.tl-row{gap:8px!important}.tl-row>div{flex-basis:100%!important;text-align:left!important}#career{padding:60px 0!important;margin-bottom:80px!important}#career>h2{margin:20px 0 50px!important}}
-@media (max-width:600px){.nav{flex-wrap:wrap;gap:6px 12px!important;padding:14px 0!important}.nav a{font-size:12px!important}.nav>a:first-child{font-size:15px!important}#career>h2{font-size:36px!important;line-height:40px!important}.tl-row h3{font-size:30px!important;line-height:32px!important}.tl-row h4{font-size:19px!important}#work>p,#stack>h2{font-size:2rem!important}#work{padding:3rem 1rem!important}.tech-categories{padding:0 1rem}.tech-category{padding:1.5rem}#contact{margin:60px auto!important;padding-bottom:50px!important}#contact form{padding:22px!important;border-radius:18px!important}#contact a{font-size:16px!important;overflow-wrap:anywhere}#contact h4+div a{font-size:17px!important}.wb{padding:22px!important}.wb h3{font-size:28px!important}#about p{font-size:16px!important}}
-@media (max-width:380px){#home>div:nth-of-type(3) h2{font-size:28px!important;margin-left:0!important}#home>div:nth-of-type(3) h2+h2{font-size:31px!important;margin-left:0!important}#home h1{font-size:26px!important}.tech-grid{gap:.75rem}.tech-item{padding:.75rem .5rem}}
+@media (max-width:600px) {
+  .nav, #home, #about, [data-sec="what"], #career, #contact, footer {
+    width: calc(100% - 40px);
+  }
+
+  .nav { gap: 0 !important; padding: 8px 0 0 !important; }
+  .nav > nav:not([popover]) {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 0 !important;
+    border-top: 1px solid #28232c;
+  }
+  .nav a {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0 !important;
+    font-size: .75rem !important;
+  }
+  .nav > a:first-child { min-width: 44px; font-size: 1rem !important; }
+
+  .nav:has(> nav[popover]) { flex-wrap: nowrap !important; }
+  .nav:has(> nav[popover]) > a[href^="mailto:"] {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 44px;
+  }
+  .nav:has(> nav[popover]) .nav-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #332a3d;
+    border-radius: 12px;
+    background: #17121d;
+    color: #eae5ec;
+    cursor: pointer;
+    anchor-name: --mobile-nav-toggle;
+  }
+  .nav-toggle:focus-visible, .nav > nav[popover] a:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+  .nav > nav[popover] {
+    display: none !important;
+    position: fixed;
+    inset: 60px 20px auto auto;
+    width: min(13rem, calc(100% - 40px));
+    max-height: calc(100dvh - 72px);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #332a3d;
+    border-radius: 14px;
+    background: #17121d;
+    box-shadow: 0 12px 28px #0006;
+    overflow: auto;
+  }
+  .nav > nav[popover]:popover-open {
+    display: grid !important;
+    gap: 0 !important;
+  }
+  .nav > nav[popover] a {
+    justify-items: start;
+    padding-inline: 12px !important;
+    border-radius: 8px;
+    color: #eae5ec;
+  }
+  .nav > nav[popover] a:is(:focus-visible, :active) { background: #282032; }
+  @supports (top: anchor(bottom)) {
+    .nav > nav[popover] {
+      position-anchor: --mobile-nav-toggle;
+      top: calc(anchor(bottom) + 8px);
+      right: anchor(right);
+    }
+  }
+
+  #home {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0 !important;
+    min-height: 0 !important;
+    padding: 32px 0 24px !important;
+    text-align: center;
+  }
+  #home h1 {
+    font-size: clamp(1.875rem, 1rem + 4.8vw, 2.75rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.02em !important;
+  }
+  #home h1 br { display: none; }
+  #home > div:nth-of-type(1) h2 { font-size: 1rem !important; }
+  #home > div:nth-of-type(2) {
+    order: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0 !important;
+    margin-top: 10px;
+  }
+  #home > div:nth-of-type(2) > [aria-hidden] { width: min(100%, 340px) !important; height: 90% !important; }
+  #home [data-slot] { height: clamp(220px, 75vw, 328px) !important; }
+  #home .pfp { width: min(100%, 230px) !important; height: auto !important; aspect-ratio: 1; }
+  #home > div:nth-of-type(3) { text-align: center !important; margin-top: 10px; }
+  #home h3, #home > div:nth-of-type(3) h2 {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 1.125rem !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    margin: 0 !important;
+    color: var(--acc);
+    text-transform: none !important;
+  }
+  #home > div:nth-of-type(3) h2[aria-hidden] { display: none; }
+  #home > div:last-child {
+    order: 2;
+    width: 100%;
+    gap: 8px !important;
+    border-top: 1px solid #28232c;
+    padding-top: 8px;
+    z-index: 2;
+  }
+  #home > div:last-child > div { gap: 0 !important; }
+  #home a[download] { min-height: 44px; box-sizing: border-box; letter-spacing: .16em !important; }
+
+  [data-sec="what"] > h2 > span { flex-direction: row !important; flex-wrap: wrap; gap: .25em; }
+  #career { margin-bottom: 32px !important; }
+  #career > h2 { font-size: 2.25rem !important; line-height: 1.12 !important; }
+  .tl-row h3 { font-size: 1.875rem !important; line-height: 1.08 !important; }
+  .tl-row h4 { font-size: 1.1875rem !important; }
+  .tl-row { margin-bottom: 32px; }
+
+  #work > p, #stack > h2 { font-size: 2rem !important; }
+  #work { padding: 3rem 20px !important; }
+  #work > p { margin-bottom: 2rem !important; }
+  #work > div { gap: 1rem !important; }
+  #work article > a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+  #stack { padding: 3rem 0 !important; }
+  #stack > div[aria-hidden] { margin-bottom: 2rem !important; }
+  .tech-categories { padding: 0 20px; gap: 1rem; }
+  .tech-category { padding: 1.25rem; }
+  .tech-grid { gap: .75rem; }
+  .tech-item { padding: .75rem .5rem; }
+
+  #contact { margin: 40px auto 0 !important; padding-bottom: 40px !important; gap: 24px !important; }
+  #contact form { min-width: 0; padding: 20px !important; border-radius: 18px !important; }
+  #contact .field { font-size: 1rem; }
+  #contact a { font-size: 1rem !important; overflow-wrap: anywhere; }
+  #contact h4 + div a { font-size: 1rem !important; }
+  .wb { padding: 22px !important; }
+  .wb h3 { font-size: 1.75rem !important; }
+  #about p { font-size: 1rem !important; }
+}
 @media (min-width:1025px){#home{min-height:calc(100vh - 110px)!important}}
 @media (min-width:3000px){.nav,#home,#about,[data-sec="what"],#contact,footer{max-width:2880px!important}.nav a{font-size:22px!important}.nav>a:first-child{font-size:24px!important}#home h1{font-size:90px!important;line-height:84px!important}#home>div:nth-of-type(1) h2,#home h3{font-size:50px!important}#home>div:nth-of-type(3) h2{font-size:96px!important}#home>div:nth-of-type(3) h2+h2{font-size:110px!important}#about>div{flex-basis:780px!important}#about h3{font-size:48px!important}#about p{font-size:30px!important}.wbs{flex-basis:640px!important;height:680px!important}.wb h3{font-size:48px!important}.wb p,.wb h4{font-size:19px!important;line-height:26px!important}}
 </style>
@@ -206,7 +366,10 @@ img,svg,canvas{max-width:100%}
 <header class="nav" style="max-width: 1320px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
 <a href="#home" style="font-size: 16px; font-weight: 700; letter-spacing: 0">MK</a>
 <a href="mailto:manasydv123@gmail.com" style="letter-spacing: 1px; font-weight: 400; font-size: 14px">manasydv123@gmail.com</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 8px 40px">
+<button type="button" class="nav-toggle" popovertarget="site-navigation" aria-label="Navigation menu">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+</button>
+<nav id="site-navigation" aria-label="Primary" style="display: flex; flex-wrap: wrap; gap: 8px 40px">
 <a href="#about">ABOUT</a>
 <a href="#work">WORK</a>
 <a href="#stack">STACK</a>
@@ -219,7 +382,7 @@ img,svg,canvas{max-width:100%}
 <section id="home" data-sec="hero" style="max-width: 1320px; margin: 0 auto; padding: 40px 40px 80px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; min-height: 640px; position: relative">
 <div data-fade="hero" style="flex: 1 1 280px; position: relative; z-index: 2">
 <h2 style="margin: 0; font-size: clamp(22px, 2.2vw, 32px); font-weight: 300; color: var(--acc)">Hello! I'm</h2>
-<h1 style="margin: 8px 0 0; font-size: clamp(44px, 4.6vw, 68px); font-weight: 500; line-height: 1.02; letter-spacing: 2px; text-transform: uppercase">Manas<br>Kumar</h1>
+<h1 style="margin: 8px 0 0; font-size: clamp(44px, 4.6vw, 68px); font-weight: 500; line-height: 1.02; letter-spacing: 2px; text-transform: uppercase">Manas<br> Kumar</h1>
 </div>
 <div style="flex: 0 1 380px; position: relative; display: flex; justify-content: center; align-items: center; min-height: 440px">
 <div aria-hidden="true" data-fade="hero" style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(194,164,255,0.55) 0%, rgba(194,164,255,0.12) 45%, rgba(11,8,12,0) 70%); filter: blur(20px)"></div>
@@ -512,6 +675,56 @@ img,svg,canvas{max-width:100%}
     try { MKAvatar.fx(root); } catch (e) {}
     try { MKAvatar.mount(canvas, canvas.closest('.stage')); } catch (e) {}
   }
+  var navigation = document.getElementById('site-navigation');
+  if (navigation && typeof navigation.hidePopover === 'function') {
+    var phone = matchMedia('(max-width:600px)');
+    function updateNavigation() {
+      if (!phone.matches && navigation.matches(':popover-open')) navigation.hidePopover();
+      navigation.toggleAttribute('popover', phone.matches);
+    }
+    updateNavigation();
+    phone.addEventListener('change', updateNavigation);
+    navigation.addEventListener('click', function (event) {
+      if (event.target.closest('a') && navigation.matches(':popover-open')) navigation.hidePopover();
+    });
+  }
+  let clickAudio;
+  let lastClickSound = -Infinity;
+  const ClickAudioContext = window.AudioContext || window.webkitAudioContext;
+  if (ClickAudioContext) {
+    document.addEventListener('click', async (event) => {
+      const control = event.target.closest('a[href], button, summary');
+      if (!event.isTrusted || !control || control.matches(':disabled, [aria-disabled="true"]')) return;
+
+      try {
+        clickAudio ??= new ClickAudioContext();
+        if (clickAudio.state !== 'running') await clickAudio.resume();
+
+        const start = clickAudio.currentTime;
+        if (start - lastClickSound < 0.05) return;
+        lastClickSound = start;
+
+        const tone = clickAudio.createOscillator();
+        const volume = clickAudio.createGain();
+        tone.type = 'square';
+        tone.frequency.setValueAtTime(523.25, start);
+        tone.frequency.setValueAtTime(783.99, start + 0.025);
+        volume.gain.setValueAtTime(0, start);
+        volume.gain.linearRampToValueAtTime(0.045, start + 0.004);
+        volume.gain.exponentialRampToValueAtTime(0.001, start + 0.075);
+        tone.connect(volume).connect(clickAudio.destination);
+        tone.onended = () => {
+          tone.disconnect();
+          volume.disconnect();
+        };
+        tone.start(start);
+        tone.stop(start + 0.08);
+      } catch {
+        // Navigation still works when the browser blocks sound.
+      }
+    }, { capture: true, passive: true });
+  }
+
   var form = document.getElementById('contactForm');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
