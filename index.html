@@ -648,15 +648,17 @@ img,svg,canvas{max-width:100%}
 <div><h4 style="margin: 0 0 4px; font-size: 12px; font-weight: 500; letter-spacing: 3px; color: #aaa3b0">PHONE</h4><a href="tel:+918287190138" style="font-size: 20px; display: inline-block; padding: 10px 0">+91 82871 90138</a></div>
 <div><h4 style="margin: 0 0 4px; font-size: 12px; font-weight: 500; letter-spacing: 3px; color: #aaa3b0">SOCIAL</h4><div style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 20px"><a href="https://github.com/rookiecoder910" style="padding: 10px 0">Github ↗</a><a href="https://www.linkedin.com/in/manas-kumar-yadav-26013a287/" style="padding: 10px 0">LinkedIn ↗</a><a href="https://leetcode.com/u/manas_ydv/" style="padding: 10px 0">LeetCode ↗</a></div></div>
 </div>
-<form id="contactForm" data-reveal="1" style="flex: 1.4 1 380px; position: relative; background: rgba(16,13,18,0.85); border: 1px solid #282629; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 0 40px rgba(194,164,255,0.08)">
+<form id="contactForm" action="/api/contact" method="post" data-reveal="1" style="flex: 1.4 1 380px; position: relative; background: rgba(16,13,18,0.85); border: 1px solid #282629; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 0 40px rgba(194,164,255,0.08)">
 <div><h4 style="margin: 0 0 6px; font-size: 22px; font-weight: 600">Send a Message</h4><p style="margin: 0; font-size: 14px; font-weight: 300; color: #aaa3b0">Have an idea, a project, or a role in mind? Reach out directly!</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">YOUR NAME<input class="field" type="text" name="name" placeholder="Your name"></label>
-<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">YOUR EMAIL<input class="field" type="email" name="email" placeholder="you@example.com"></label>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">YOUR NAME<input class="field" type="text" name="name" autocomplete="name" maxlength="100" required placeholder="Your name"></label>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">YOUR EMAIL<input class="field" type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
 </div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">SUBJECT<input class="field" type="text" name="subject" placeholder="Project collaboration / Hiring opportunity"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">MESSAGE<textarea class="field" name="message" rows="4" placeholder="Tell me about your project or inquiry..."></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">SUBJECT<input class="field" type="text" name="subject" maxlength="150" placeholder="Project collaboration / Hiring opportunity"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: 2px; color: #aaa3b0">MESSAGE<textarea class="field" name="message" rows="4" maxlength="4000" required placeholder="Tell me about your project or inquiry..."></textarea></label>
+<div hidden><label>Leave blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="send" type="submit" style="min-height: 50px; border: none; border-radius: 12px; background: linear-gradient(90deg, var(--acc), #8b5cf6); color: #0b080c; font: 600 16px Geist, sans-serif; cursor: pointer; box-shadow: 0 0 20px rgba(194,164,255,0.4)">Send Message</button>
+<p id="contactStatus" role="status" style="margin: 0; color: #eae5ec"></p>
 </form>
 </section>
 
@@ -725,11 +727,28 @@ img,svg,canvas{max-width:100%}
     }, { capture: true, passive: true });
   }
 
-  var form = document.getElementById('contactForm');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = form.elements, lines = [f.message.value, '', f.name.value, f.email.value].join('\n');
-    location.href = 'mailto:manasydv123@gmail.com?subject=' + encodeURIComponent(f.subject.value || 'Hello Manas') + '&body=' + encodeURIComponent(lines);
+  const form = document.getElementById('contactForm');
+  const contactStatus = document.getElementById('contactStatus');
+  const sendButton = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sendButton.disabled) return;
+    sendButton.disabled = true;
+    contactStatus.textContent = 'Sending…';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new URLSearchParams(new FormData(form))
+      });
+      const { message } = await response.json();
+      contactStatus.textContent = message;
+      if (response.ok) form.reset();
+    } catch {
+      contactStatus.textContent = 'Could not send your message. Try again or use the email link.';
+    } finally {
+      sendButton.disabled = false;
+    }
   });
 })();
 </script>
